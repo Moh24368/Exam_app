@@ -58,4 +58,7 @@ class UiStrings {
   static const String newPasswordHint = 'Enter your password';
   static const String confirmPasswordLabel = 'Confirm password';
   static const String confirmPasswordHint = 'Confirm password';
+  static const String exploreTab = 'Explore';
+  static const String resultTab = 'Result';
+  static const String profileTab = 'Profile';
 }
