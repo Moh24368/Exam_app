@@ -7,17 +7,17 @@ import 'package:injectable/injectable.dart';
 
 @Injectable(as: ExamRemoteDataSource)
 class ExamRemoteDataSourceImpl implements ExamRemoteDataSource {
-  final ExamApiClient _ExamApiClient;
+  final ExamApiClient _examApiClient;
 
-  ExamRemoteDataSourceImpl(this._ExamApiClient);
+  ExamRemoteDataSourceImpl(this._examApiClient);
 
   @override
   Future<QuestionsResponseModel> getQuestions(String examId) =>
-      _ExamApiClient.getQuestions(examId);
+      _examApiClient.getQuestions(examId);
 
   @override
   Future<CheckQuestionsResponseModel> checkQuestions(
     CheckQuestionsRequestBody body,
   ) =>
-      _ExamApiClient.checkQuestions(body);
+      _examApiClient.checkQuestions(body);
 }

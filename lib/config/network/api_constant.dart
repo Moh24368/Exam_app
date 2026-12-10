@@ -7,6 +7,6 @@ class ApiConstants {
   static const String forgotPassword = 'v1/auth/forgotPassword';
   static const String verifyResetCode = 'v1/auth/verifyResetCode';
   static const String resetPassword = 'v1/auth/resetPassword';
-  static const String questions = 'questions';
-  static const String checkQuestions = 'questions/check';
+  static const String questions = 'v1/questions';
+  static const String checkQuestions = 'v1/questions/check';
 }
