@@ -46,7 +46,7 @@ class _SigninScreenState extends State<SigninScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text(UiStrings.loginSuccess)),
             );
-            context.goNamed(PageRoutesName.home);
+            context.goNamed(PageRoutesName.exam);
           }
         },
         child: Scaffold(

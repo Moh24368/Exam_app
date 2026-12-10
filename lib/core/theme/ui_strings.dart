@@ -58,4 +58,25 @@ class UiStrings {
   static const String newPasswordHint = 'Enter your password';
   static const String confirmPasswordLabel = 'Confirm password';
   static const String confirmPasswordHint = 'Confirm password';
+  static const String exam = 'Exam';
+  static const String back = 'Back';
+  static const String next = 'Next';
+  static const String finish = 'Finish';
+  static const String timeOut = 'Time out !!';
+  static const String viewScore = 'View score';
+  static const String retry = 'Retry';
+  static const String noQuestions = 'No questions available for this exam';
+  static const String leaveExamTitle = 'Leave the exam?';
+  static const String leaveExamMessage = 'Your answers will be lost.';
+  static const String stay = 'Stay';
+  static const String leave = 'Leave';
+  static const String examScore = 'Exam score';
+  static const String yourScore = 'Your score';
+  static const String correct = 'Correct';
+  static const String incorrect = 'Incorrect';
+  static const String showResults = 'Show results';
+  static const String startAgain = 'Start again';
+
+  static String questionProgress(int current, int total) =>
+      'Question $current of $total';
 }
