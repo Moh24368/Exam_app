@@ -39,6 +39,13 @@ import '../../features/auth/presentation/signin/cubit/signin_view_model.dart'
     as _i1064;
 import '../../features/auth/presentation/signup/cubit/signup_view_model.dart'
     as _i453;
+import '../../features/exam/data/datasources/exam_api_client.dart' as _i650;
+import '../../features/exam/data/datasources/remote/exam_remote_data_source.dart'
+    as _i306;
+import '../../features/exam/data/datasources/remote/exam_remote_data_source_impl.dart'
+    as _i165;
+import '../../features/exam/data/repositories/exam_repo_impl.dart' as _i1047;
+import '../../features/exam/domain/repositories/exam_repo.dart' as _i377;
 import '../network/dio_module.dart' as _i614;
 import '../storage/auth_session.dart' as _i687;
 import '../storage/secure_storage_service.dart' as _i666;
@@ -81,8 +88,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i552.AuthApiClient>(
       () => _i552.AuthApiClient(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i650.ExamApiClient>(
+      () => _i650.ExamApiClient(gh<_i361.Dio>()),
+    );
+    gh.factory<_i306.ExamRemoteDataSource>(
+      () => _i165.ExamRemoteDataSourceImpl(gh<_i650.ExamApiClient>()),
+    );
     gh.factory<_i740.AuthRemoteDataSource>(
       () => _i790.AuthRemoteDataSourceImpl(gh<_i552.AuthApiClient>()),
+    );
+    gh.factory<_i377.ExamRepo>(
+      () => _i1047.ExamsRepoImpl(gh<_i306.ExamRemoteDataSource>()),
     );
     gh.factory<_i522.ForgotPasswordRemoteDataSource>(
       () => _i904.ForgotPasswordRemoteDataSourceImpl(gh<_i552.AuthApiClient>()),
