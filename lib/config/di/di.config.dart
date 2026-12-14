@@ -46,6 +46,14 @@ import '../../features/exam/data/datasources/remote/exam_remote_data_source_impl
     as _i165;
 import '../../features/exam/data/repositories/exam_repo_impl.dart' as _i1047;
 import '../../features/exam/domain/repositories/exam_repo.dart' as _i377;
+import '../../features/exam/domain/usecases/get_all_subjects_usecase.dart'
+    as _i896;
+import '../../features/exam/domain/usecases/get_exam_subject_usecase.dart'
+    as _i664;
+import '../../features/exam/presentation/explore/cubit/explore_view_model.dart'
+    as _i688;
+import '../../features/exam/presentation/explore/cubit/subject_exams_view_model.dart'
+    as _i627;
 import '../network/dio_module.dart' as _i614;
 import '../storage/auth_session.dart' as _i687;
 import '../storage/secure_storage_service.dart' as _i666;
@@ -100,9 +108,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i377.ExamRepo>(
       () => _i1047.ExamsRepoImpl(gh<_i306.ExamRemoteDataSource>()),
     );
+    gh.factory<_i896.GetAllSubjectsUsecase>(
+      () => _i896.GetAllSubjectsUsecase(gh<_i377.ExamRepo>()),
+    );
+    gh.factory<_i664.GetExamSubjectUsecase>(
+      () => _i664.GetExamSubjectUsecase(gh<_i377.ExamRepo>()),
+    );
+    gh.factory<_i627.SubjectExamsViewModel>(
+      () => _i627.SubjectExamsViewModel(gh<_i664.GetExamSubjectUsecase>()),
+    );
     gh.factory<_i522.ForgotPasswordRemoteDataSource>(
       () => _i904.ForgotPasswordRemoteDataSourceImpl(gh<_i552.AuthApiClient>()),
       registerFor: {_prod},
+    );
+    gh.factory<_i688.ExploreViewModel>(
+      () => _i688.ExploreViewModel(gh<_i896.GetAllSubjectsUsecase>()),
     );
     gh.factory<_i723.AuthRepo>(
       () => _i662.AuthRepoImpl(
