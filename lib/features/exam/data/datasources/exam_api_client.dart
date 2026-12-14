@@ -5,7 +5,6 @@ import 'package:retrofit/retrofit.dart';
 
 import 'package:exam/features/exam/data/models/response/subjects_response.dart';
 import 'package:exam/features/exam/data/models/response/exams_response.dart';
-import 'package:exam/features/exam/data/models/response/questions_response.dart';
 
 part 'exam_api_client.g.dart';
 
@@ -23,8 +22,4 @@ abstract class ExamApiClient {
     @Query(ApiConstants.subjectQuery) String subjectId,
   );
 
-  @GET(ApiConstants.getQuestionsOnExam)
-  Future<QuestionsResponse> getQuestionsOnExam(
-    @Query(ApiConstants.examQuery) String examId,
-  );
 }
