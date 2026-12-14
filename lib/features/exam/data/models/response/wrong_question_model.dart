@@ -8,7 +8,7 @@ part 'wrong_question_model.g.dart';
 class WrongQuestionModel {
   @JsonKey(name: 'QID')
   final String id;
-  final String inCorrectAnswer; // what the user selected
+  final String inCorrectAnswer;
   final String correctAnswer;
 
   const WrongQuestionModel({
@@ -21,9 +21,11 @@ class WrongQuestionModel {
       _$WrongQuestionModelFromJson(json);
 
   QuestionResultEntity toEntity() => QuestionResultEntity(
-        questionId: id,
-        selectedAnswerIds: splitKeys(inCorrectAnswer),
-        correctAnswerIds: splitKeys(correctAnswer),
-        isCorrect: false,
-      );
+    questionId: id,
+    selectedAnswerIds: inCorrectAnswer == 'UNANSWERED'
+        ? const {}
+        : splitKeys(inCorrectAnswer),
+    correctAnswerIds: splitKeys(correctAnswer),
+    isCorrect: false,
+  );
 }
