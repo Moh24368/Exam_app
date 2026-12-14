@@ -9,4 +9,5 @@ class ApiConstants {
   static const String resetPassword = 'v1/auth/resetPassword';
   static const String questions = 'v1/questions';
   static const String checkQuestions = 'v1/questions/check';
+    static const String unAnswered = 'UNANSWERED';
 }

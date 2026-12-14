@@ -23,7 +23,7 @@ abstract class DioModule {
         onRequest: (options, handler) async {
           final token = await authSession.getToken();
           if (token != null && token.isNotEmpty) {
-            options.headers['Authorization'] = 'Bearer $token';
+            options.headers['token'] = token;
           }
           handler.next(options);
         },
