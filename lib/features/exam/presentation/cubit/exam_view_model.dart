@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:exam/config/base_response/base_response.dart';
+import 'package:exam/config/base_state/base_state.dart';
 import 'package:exam/core/theme/ui_strings.dart';
 import 'package:exam/features/exam/domain/entities/check_questions_parms.dart';
+import 'package:exam/features/exam/domain/entities/exam_result_entity.dart';
+import 'package:exam/features/exam/domain/entities/question_entity.dart';
 import 'package:exam/features/exam/domain/enums/question_type.dart';
 import 'package:exam/features/exam/domain/usecases/check_questions_usecase.dart';
 import 'package:exam/features/exam/domain/usecases/get_questaions_usecase.dart';
@@ -17,7 +20,7 @@ class ExamViewModel extends Cubit<ExamState> {
   final CheckQuestionsUseCase _checkQuestionsUseCase;
 
   ExamViewModel(this._getQuestionsUseCase, this._checkQuestionsUseCase)
-      : super(const ExamState());
+    : super(const ExamState());
 
   Timer? _timer;
   LoadExamEvent? _lastLoadEvent;
@@ -44,11 +47,19 @@ class ExamViewModel extends Cubit<ExamState> {
   }
 
   Future<void> _load(LoadExamEvent event) async {
+    _timer?.cancel();
     _examDuration = event.duration;
-    emit(state.copyWith(
-      status: ExamStatus.loading,
-      remaining: _examDuration,
-    ));
+
+    emit(
+      state.copyWith(
+        questionsState: const BaseState<List<QuestionEntity>>(isLoading: true),
+        submitState: const BaseState<ExamResultEntity>(),
+        currentIndex: 0,
+        selected: const {},
+        remaining: _examDuration,
+        timeUp: false,
+      ),
+    );
 
     final result = await _getQuestionsUseCase(event.examId);
     if (isClosed) return;
@@ -56,21 +67,32 @@ class ExamViewModel extends Cubit<ExamState> {
     switch (result) {
       case SuccessBaseResponse(:final data):
         if (data.isEmpty) {
-          emit(state.copyWith(
-            status: ExamStatus.failure,
-            errMsg: UiStrings.noQuestions,
-          ));
+          emit(
+            state.copyWith(
+              questionsState: const BaseState<List<QuestionEntity>>(
+                errMsg: UiStrings.noQuestions,
+              ),
+            ),
+          );
           return;
         }
+
         _endTime = DateTime.now().add(_examDuration);
-        emit(state.copyWith(
-          status: ExamStatus.inProgress,
-          questions: data,
-          remaining: _examDuration,
-        ));
+
+        emit(
+          state.copyWith(
+            questionsState: BaseState<List<QuestionEntity>>(data: data),
+          ),
+        );
+
         _runTimer();
+
       case ErrorBaseResponse(:final errMessage):
-        emit(state.copyWith(status: ExamStatus.failure, errMsg: errMessage));
+        emit(
+          state.copyWith(
+            questionsState: BaseState<List<QuestionEntity>>(errMsg: errMessage),
+          ),
+        );
     }
   }
 
@@ -108,10 +130,17 @@ class ExamViewModel extends Cubit<ExamState> {
 
   void _next() {
     if (!state.canInteract) return;
+
+    final question = state.currentQuestion;
+    final selectedAnswers = state.selected[question.id] ?? const <String>{};
+
+    if (selectedAnswers.isEmpty) return;
+
     if (state.isLastQuestion) {
       _submit();
       return;
     }
+
     emit(state.copyWith(currentIndex: state.currentIndex + 1));
   }
 
@@ -121,11 +150,21 @@ class ExamViewModel extends Cubit<ExamState> {
   }
 
   Future<void> _submit() async {
-    if (state.status != ExamStatus.inProgress) return;
+    if (state.submitState.isLoading ||
+        state.questions.isEmpty ||
+        state.isFinished) {
+      return;
+    }
 
     _timer?.cancel();
+
     final timeTaken = _examDuration - state.remaining;
-    emit(state.copyWith(status: ExamStatus.submitting));
+
+    emit(
+      state.copyWith(
+        submitState: const BaseState<ExamResultEntity>(isLoading: true),
+      ),
+    );
 
     final result = await _checkQuestionsUseCase(
       CheckQuestionsParams(
@@ -134,17 +173,23 @@ class ExamViewModel extends Cubit<ExamState> {
         timeTaken: timeTaken,
       ),
     );
+
     if (isClosed) return;
 
     switch (result) {
       case SuccessBaseResponse(:final data):
-        emit(state.copyWith(status: ExamStatus.finished, result: data));
+        emit(
+          state.copyWith(submitState: BaseState<ExamResultEntity>(data: data)),
+        );
+
       case ErrorBaseResponse(:final errMessage):
-        emit(state.copyWith(
-          status: ExamStatus.inProgress,
-          errMsg: errMessage,
-        ));
-        if (!state.timeUp) _runTimer(); 
+        emit(
+          state.copyWith(
+            submitState: BaseState<ExamResultEntity>(errMsg: errMessage),
+          ),
+        );
+
+        if (!state.timeUp) _runTimer();
     }
   }
 

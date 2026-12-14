@@ -13,18 +13,24 @@ class ExamBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ExamViewModel, ExamState>(
-      buildWhen: (prev, curr) => prev.status != curr.status,
+      buildWhen: (prev, curr) => prev.questionsState != curr.questionsState,
       builder: (context, state) {
-        return switch (state.status) {
-          ExamStatus.loading =>
-            const Center(child: CircularProgressIndicator()),
-          ExamStatus.failure => ExamErrorView(
-              message: state.errMsg,
-              onRetry: () =>
-                  context.read<ExamViewModel>().doEvent(const RetryEvent()),
-            ),
-          _ => const QuestionView(),
-        };
+        final questionsState = state.questionsState;
+
+        if (questionsState.isLoading ||
+            (questionsState.data == null && questionsState.errMsg == null)) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        if (questionsState.errMsg != null) {
+          return ExamErrorView(
+            message: questionsState.errMsg,
+            onRetry: () =>
+                context.read<ExamViewModel>().doEvent(const RetryEvent()),
+          );
+        }
+
+        return const QuestionView();
       },
     );
   }
@@ -98,10 +104,7 @@ class QuestionHeader extends StatelessWidget {
               total: state.questions.length,
             ),
             SizedBox(height: 24.h),
-            Text(
-              state.currentQuestion.text,
-              style: TextStyle(fontSize: 18.sp),
-            ),
+            Text(state.currentQuestion.text, style: TextStyle(fontSize: 18.sp)),
           ],
         );
       },
@@ -156,7 +159,7 @@ class AnswersList extends StatelessWidget {
 
         return ListView.separated(
           itemCount: question.answers.length,
-          separatorBuilder: (_,_) => SizedBox(height: 12.h),
+          separatorBuilder: (_, _) => SizedBox(height: 12.h),
           itemBuilder: (context, index) {
             final answer = question.answers[index];
             return AnswerOptionTile(
@@ -164,9 +167,9 @@ class AnswersList extends StatelessWidget {
               type: question.type,
               isSelected: selected.contains(answer.id),
               onTap: state.canInteract
-                  ? () => context
-                      .read<ExamViewModel>()
-                      .doEvent(SelectAnswerEvent(answer.id))
+                  ? () => context.read<ExamViewModel>().doEvent(
+                      SelectAnswerEvent(answer.id),
+                    )
                   : null,
             );
           },
@@ -181,22 +184,28 @@ class ExamNavigationButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<ExamViewModel>();
+    final viewModel = context.read<ExamViewModel>();
 
     return BlocBuilder<ExamViewModel, ExamState>(
-      buildWhen: (prev, curr) =>
-          prev.currentIndex != curr.currentIndex ||
-          prev.canInteract != curr.canInteract ||
-          prev.status != curr.status,
+      buildWhen: (previous, current) =>
+          previous.currentIndex != current.currentIndex ||
+          previous.canInteract != current.canInteract ||
+          previous.submitState != current.submitState ||
+          previous.selected != current.selected,
       builder: (context, state) {
-        final isSubmitting = state.status == ExamStatus.submitting;
+        final isSubmitting = state.submitState.isLoading;
+
+        final currentQuestion = state.currentQuestion;
+
+        final hasAnswer =
+            (state.selected[currentQuestion.id] ?? const <String>{}).isNotEmpty;
 
         return Row(
           children: [
             Expanded(
               child: OutlinedButton(
                 onPressed: state.canInteract && state.currentIndex > 0
-                    ? () => cubit.doEvent(const BackEvent())
+                    ? () => viewModel.doEvent(const BackEvent())
                     : null,
                 child: const Text(UiStrings.back),
               ),
@@ -204,8 +213,8 @@ class ExamNavigationButtons extends StatelessWidget {
             SizedBox(width: 16.w),
             Expanded(
               child: ElevatedButton(
-                onPressed: state.canInteract
-                    ? () => cubit.doEvent(const NextEvent())
+                onPressed: state.canInteract && hasAnswer
+                    ? () => viewModel.doEvent(const NextEvent())
                     : null,
                 child: isSubmitting
                     ? SizedBox(

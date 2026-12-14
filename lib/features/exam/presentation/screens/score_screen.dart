@@ -26,6 +26,9 @@ class ScoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final result = args.result;
+    debugPrint('Percentage from API: ${result.percentage}');
+    debugPrint('Correct: ${result.correctCount}');
+    debugPrint('Incorrect: ${result.incorrectCount}');
 
     return PopScope(
       canPop: false,
@@ -50,7 +53,12 @@ class ScoreScreen extends StatelessWidget {
               SizedBox(height: 16.h),
               Row(
                 children: [
-                  ScoreCircle(percentage: result.percentage),
+                  ScoreCircle(
+                    percentage:
+                        double.tryParse(result.percentage.replaceAll('%', ''))
+                            ?.round() ??
+                        0,
+                  ),
                   SizedBox(width: 24.w),
                   Expanded(
                     child: Column(
@@ -143,7 +151,10 @@ class ScoreCount extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(label, style: TextStyle(fontSize: 16.sp, color: color)),
+        Text(
+          label,
+          style: TextStyle(fontSize: 16.sp, color: color),
+        ),
         const Spacer(),
         Container(
           width: 25.w,
@@ -153,7 +164,10 @@ class ScoreCount extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: color, width: 1.5.w),
           ),
-          child: Text('$count', style: TextStyle(fontSize: 13.sp, color: color)),
+          child: Text(
+            '$count',
+            style: TextStyle(fontSize: 13.sp, color: color),
+          ),
         ),
       ],
     );

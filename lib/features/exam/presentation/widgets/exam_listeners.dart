@@ -37,25 +37,30 @@ class ExamListeners extends StatelessWidget {
           },
         ),
         BlocListener<ExamViewModel, ExamState>(
-          listenWhen: (prev, curr) => prev.errMsg != curr.errMsg,
+          listenWhen: (prev, curr) =>
+              prev.submitState.errMsg != curr.submitState.errMsg,
           listener: (context, state) {
-            if (state.errMsg != null && state.status != ExamStatus.failure) {
+            final error = state.submitState.errMsg;
+
+            if (error != null) {
               ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(state.errMsg!)));
+                  .showSnackBar(SnackBar(content: Text(error)));
             }
           },
         ),
         BlocListener<ExamViewModel, ExamState>(
           listenWhen: (prev, curr) =>
-              prev.status != curr.status && curr.status == ExamStatus.finished,
+              prev.submitState.data != curr.submitState.data &&
+              curr.submitState.data != null,
           listener: (context, state) {
             if (state.timeUp) {
               Navigator.of(context, rootNavigator: true).pop();
             }
+
             context.pushReplacementNamed(
               PageRoutesName.score,
               extra: ScoreArgs(
-                result: state.result!,
+                result: state.submitState.data!,
                 examId: examId,
                 duration: duration,
               ),

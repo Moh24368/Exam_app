@@ -1,6 +1,7 @@
 import 'package:exam/config/di/di.dart';
 import 'package:exam/config/routes/app_route_paths.dart';
 import 'package:exam/config/routes/page_routes_name.dart';
+import 'package:exam/config/routes/route_error_screen.dart';
 import 'package:exam/features/auth/presentation/forget_password/cubit/forgot_password_cubit.dart';
 import 'package:exam/features/auth/presentation/forget_password/screens/forget_password_screen.dart';
 import 'package:exam/features/auth/presentation/forget_password/screens/reset_password_screen.dart';
@@ -70,15 +71,21 @@ final GoRouter appRouter = GoRouter(
         duration: Duration(minutes: 1),
       ),
     ),
-    GoRoute(
-      name: PageRoutesName.score,
-      path: PageRoutePaths.score,
-      builder: (context, state) {
-        final args = state.extra;
-        if (args is! ScoreArgs) return const HomeScreen();
-        return ScoreScreen(args: args);
-      },
-    ),
+GoRoute(
+  name: PageRoutesName.score,
+  path: PageRoutePaths.score,
+  builder: (context, state) {
+    final args = state.extra;
+
+    if (args is! ScoreArgs) {
+      return const RouteErrorScreen(
+        message: 'Invalid score screen arguments.',
+      );
+    }
+
+    return ScoreScreen(args: args);
+  },
+),
   ],
   errorBuilder: (context, state) =>
       Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),

@@ -1,6 +1,7 @@
 import 'package:exam/config/di/di.dart';
 import 'package:exam/config/routes/page_routes_name.dart';
 import 'package:exam/core/theme/ui_strings.dart';
+import 'package:exam/core/utils/duration_extension.dart';
 import 'package:exam/features/exam/presentation/cubit/exam_event.dart';
 import 'package:exam/features/exam/presentation/cubit/exam_state.dart';
 import 'package:exam/features/exam/presentation/cubit/exam_view_model.dart';
@@ -93,7 +94,7 @@ class ExamTimer extends StatelessWidget {
               Icon(Icons.alarm, size: 18.w, color: color),
               SizedBox(width: 4.w),
               Text(
-                _format(remaining),
+                remaining.formatExamTime,
                 style: TextStyle(fontSize: 14.sp, color: color),
               ),
             ],
@@ -101,12 +102,6 @@ class ExamTimer extends StatelessWidget {
         );
       },
     );
-  }
-
-  String _format(Duration d) {
-    final minutes = d.inMinutes.toString().padLeft(2, '0');
-    final seconds = (d.inSeconds % 60).toString().padLeft(2, '0');
-    return '$minutes.$seconds';
   }
 }
 

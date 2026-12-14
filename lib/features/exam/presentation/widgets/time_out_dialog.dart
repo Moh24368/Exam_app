@@ -39,7 +39,7 @@ class TimeOutDialog extends StatelessWidget {
               ),
               SizedBox(height: 24.h),
               BlocSelector<ExamViewModel, ExamState, bool>(
-                selector: (state) => state.status == ExamStatus.submitting,
+                selector: (state) => state.submitState.isLoading,
                 builder: (context, isSubmitting) {
                   return SizedBox(
                     width: double.infinity,
