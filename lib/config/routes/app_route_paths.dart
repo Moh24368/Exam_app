@@ -6,4 +6,10 @@ abstract class PageRoutePaths {
   static const String verificationcode = '/verificationcode';
   static const String resetpassword = '/resetpassword';
   static const String home = '/home';
+  static const explore = '/explore';
+  static const result = '/result';
+  static const profile = '/profile';
+  static const subjectExams = '/subjectexams';
+  static const startExam = '/startexam';
+  static const exam = '/exam';
 }
