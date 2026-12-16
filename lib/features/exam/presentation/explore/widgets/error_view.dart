@@ -1,5 +1,6 @@
 import 'package:exam/core/theme/app_colors.dart';
 import 'package:exam/core/theme/app_text_style.dart';
+import 'package:exam/core/theme/ui_strings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -25,7 +26,7 @@ class ErrorView extends StatelessWidget {
               style: AppTextStyle.bodyStyle.copyWith(fontSize: 14.sp),
             ),
             SizedBox(height: 16.h),
-            OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
+            OutlinedButton(onPressed: onRetry, child: const Text(UiStrings.tryAgain)),
           ],
         ),
       ),

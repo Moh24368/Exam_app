@@ -1,5 +1,6 @@
 import 'package:exam/core/theme/app_colors.dart';
 import 'package:exam/core/theme/app_text_style.dart';
+import 'package:exam/core/theme/ui_strings.dart';
 import 'package:exam/features/exam/domain/entities/exam_entity.dart';
 import 'package:exam/features/exam/presentation/explore/widgets/subject_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -56,7 +57,7 @@ class ExamCard extends StatelessWidget {
                         ),
                         SizedBox(width: 8.w),
                         Text(
-                          '${exam.duration} Minutes',
+                          '${exam.duration} ${UiStrings.minutes}',
                           style: AppTextStyle.bodyStyle.copyWith(
                             fontSize: 12.sp,
                             color: AppColors.blue,
@@ -66,7 +67,7 @@ class ExamCard extends StatelessWidget {
                     ),
                     SizedBox(height: 4.h),
                     Text(
-                      '${exam.numberOfQuestions} Question',
+                      '${exam.numberOfQuestions} ${UiStrings.question}',
                       style: AppTextStyle.subtitleStyle.copyWith(
                         fontSize: 13.sp,
                       ),

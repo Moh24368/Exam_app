@@ -7,6 +7,7 @@ import 'package:exam/features/exam/presentation/explore/widgets/subject_card.dar
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:exam/core/theme/ui_strings.dart';
 
 typedef StartExamArgs = ({ExamEntity exam, SubjectEntity subject});
 
@@ -17,18 +18,15 @@ class StartExamScreen extends StatelessWidget {
   const StartExamScreen({super.key, required this.exam, required this.subject});
 
   List<String> get _instructions => [
-    'This exam has ${exam.numberOfQuestions} questions.',
-    'You have ${exam.duration} minutes to finish it.',
-    'Make sure you have a stable internet connection.',
-    'Do not close the app until you submit your answers.',
-  ];
+      UiStrings.examHasQuestions(exam.numberOfQuestions),
+      UiStrings.timeToFinish(exam.duration),
+      UiStrings.stableConnection,
+      UiStrings.doNotCloseApp,
+    ];
 
   void _startExam(BuildContext context) {
-    context.pushNamed(
-      PageRoutesName.exam,
-      extra: {'examId': exam.id, 'duration': exam.duration},
-    );
-  }
+      context.pushNamed(PageRoutesName.exam, extra: exam);
+}
 
   @override
   Widget build(BuildContext context) {

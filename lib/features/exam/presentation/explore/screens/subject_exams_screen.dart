@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:exam/config/base_state/base_state.dart';
+import 'package:exam/core/theme/ui_strings.dart';
 import 'package:exam/features/exam/domain/entities/exam_entity.dart';
 import 'package:exam/config/di/di.dart';
 import 'package:exam/config/routes/page_routes_name.dart';
@@ -87,7 +88,7 @@ class _SubjectExamsViewState extends State<_SubjectExamsView> {
           if (exams.isEmpty) {
             return Center(
               child: Text(
-                'No exams available for this subject yet',
+                UiStrings.noExamsAvailable,
                 style: AppTextStyle.subtitleStyle.copyWith(fontSize: 14.sp),
               ),
             );

@@ -1,4 +1,5 @@
 import 'package:exam/core/theme/app_colors.dart';
+import 'package:exam/core/theme/ui_strings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,17 +26,17 @@ class HomeScreen extends StatelessWidget {
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home, color: AppColors.blueBase),
-            label: 'Explore',
+            label: UiStrings.exploreTab,
           ),
           NavigationDestination(
             icon: Icon(Icons.assignment_outlined),
             selectedIcon: Icon(Icons.assignment, color: AppColors.blueBase),
-            label: 'Result',
+            label: UiStrings.resultTab,
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
             selectedIcon: Icon(Icons.person, color: AppColors.blueBase),
-            label: 'Profile',
+            label: UiStrings.profileTab,
           ),
         ],
       ),

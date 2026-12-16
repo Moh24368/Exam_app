@@ -7,6 +7,7 @@ import 'package:exam/features/auth/presentation/forget_password/screens/reset_pa
 import 'package:exam/features/auth/presentation/forget_password/screens/verification_code_screen.dart';
 import 'package:exam/features/auth/presentation/signin/screens/signin_screen.dart';
 import 'package:exam/features/auth/presentation/signup/screens/signup_screen.dart';
+import 'package:exam/features/exam/domain/entities/exam_entity.dart';
 import 'package:exam/features/exam/domain/entities/subject_entity.dart';
 import 'package:exam/features/exam/presentation/explore/screens/explore_screen.dart';
 import 'package:exam/features/exam/presentation/explore/screens/start_exam_screen.dart';
