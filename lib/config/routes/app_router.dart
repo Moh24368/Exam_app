@@ -1,12 +1,15 @@
 import 'package:exam/config/di/di.dart';
 import 'package:exam/config/routes/app_route_paths.dart';
 import 'package:exam/config/routes/page_routes_name.dart';
+import 'package:exam/config/routes/route_error_screen.dart';
 import 'package:exam/features/auth/presentation/forget_password/cubit/forgot_password_cubit.dart';
 import 'package:exam/features/auth/presentation/forget_password/screens/forget_password_screen.dart';
 import 'package:exam/features/auth/presentation/forget_password/screens/reset_password_screen.dart';
 import 'package:exam/features/auth/presentation/forget_password/screens/verification_code_screen.dart';
 import 'package:exam/features/auth/presentation/signin/screens/signin_screen.dart';
 import 'package:exam/features/auth/presentation/signup/screens/signup_screen.dart';
+import 'package:exam/features/exam/presentation/screens/exam_screen.dart';
+import 'package:exam/features/exam/presentation/screens/score_screen.dart';
 import 'package:exam/features/home/presentation/screens/home_screen.dart';
 import 'package:exam/features/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -60,6 +63,29 @@ final GoRouter appRouter = GoRouter(
       path: PageRoutePaths.home,
       builder: (context, state) => const HomeScreen(),
     ),
+    GoRoute(
+      name: PageRoutesName.exam,
+      path: PageRoutePaths.exam,
+      builder: (context, state) => const ExamScreen(
+        examId: '69d980117c82914570305dd5',
+        duration: Duration(minutes: 1),
+      ),
+    ),
+GoRoute(
+  name: PageRoutesName.score,
+  path: PageRoutePaths.score,
+  builder: (context, state) {
+    final args = state.extra;
+
+    if (args is! ScoreArgs) {
+      return const RouteErrorScreen(
+        message: 'Invalid score screen arguments.',
+      );
+    }
+
+    return ScoreScreen(args: args);
+  },
+),
   ],
   errorBuilder: (context, state) =>
       Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
