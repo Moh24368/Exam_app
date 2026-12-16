@@ -78,4 +78,11 @@ class UiStrings {
   static String timeToFinish(int duration) =>
     'You have $duration minutes to finish it.';
 
+    static const String browseBySubject = 'Browse by subject';
+
+    static const String startExam = 'Start Exam';
+    static const String noResultsFound = 'No results found';
+    static const String noSubjectsFound = 'No subjects found';
+    static const String instructions = 'Instructions';
+
 }

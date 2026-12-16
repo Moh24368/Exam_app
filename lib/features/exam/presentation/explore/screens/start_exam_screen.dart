@@ -53,7 +53,7 @@ class StartExamScreen extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${exam.duration} Minutes',
+                    '${exam.duration} ${UiStrings.minutes}',
                     style: AppTextStyle.bodyStyle.copyWith(
                       fontSize: 13.sp,
                       color: AppColors.blue,
@@ -73,7 +73,7 @@ class StartExamScreen extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                      text: '  |  ${exam.numberOfQuestions} Question',
+                      text: '  |  ${exam.numberOfQuestions} {UiStrings.question}',
                       style: secondary,
                     ),
                   ],
@@ -83,7 +83,7 @@ class StartExamScreen extends StatelessWidget {
               const Divider(color: AppColors.black10),
               SizedBox(height: 16.h),
               Text(
-                'Instructions',
+                UiStrings.instructions,
                 style: AppTextStyle.titleStyle.copyWith(fontSize: 16.sp),
               ),
               SizedBox(height: 12.h),
@@ -101,7 +101,7 @@ class StartExamScreen extends StatelessWidget {
               SizedBox(height: 32.h),
               ElevatedButton(
                 onPressed: () => _startExam(context),
-                child: const Text('Start'),
+                child: const Text(UiStrings.startExam),
               ),
             ],
           ),

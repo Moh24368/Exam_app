@@ -99,7 +99,7 @@ class _ExploreViewState extends State<_ExploreView> {
               ),
               SizedBox(height: 24.h),
               Text(
-                'Browse by subject',
+                UiStrings.browseBySubject,
                 style: AppTextStyle.titleStyle.copyWith(fontSize: 16.sp),
               ),
               SizedBox(height: 12.h),
@@ -120,8 +120,8 @@ class _ExploreViewState extends State<_ExploreView> {
                     return SubjectsList(
                       subjects: state.filteredSubjects,
                       emptyMessage: state.isSearching
-                          ? 'No results found'
-                          : 'No subjects found',
+                          ? UiStrings.noResultsFound
+                          : UiStrings.noSubjectsFound,
                       onSubjectTap: (subject) =>
                           _viewModel.doIntent(SubjectClickedIntent(subject)),
                     );
