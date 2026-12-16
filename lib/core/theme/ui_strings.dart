@@ -79,4 +79,7 @@ class UiStrings {
 
   static String questionProgress(int current, int total) =>
       'Question $current of $total';
+  static const String exploreTab = 'Explore';
+  static const String resultTab = 'Result';
+  static const String profileTab = 'Profile';
 }

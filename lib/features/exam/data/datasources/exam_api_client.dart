@@ -4,12 +4,11 @@ import 'package:exam/features/exam/data/models/request/check_questions_request_b
 import 'package:exam/features/exam/data/models/response/check_questions_response_model.dart';
 import 'package:exam/features/exam/data/models/response/questions_response_model.dart';
 import 'package:injectable/injectable.dart';
-import 'package:retrofit/error_logger.dart';
-import 'package:retrofit/http.dart';
+import 'package:retrofit/retrofit.dart';
 
 part 'exam_api_client.g.dart';
-@RestApi()
 @lazySingleton
+@RestApi()
 abstract class ExamApiClient {
   @factoryMethod
   factory ExamApiClient(Dio dio) = _ExamApiClient;
