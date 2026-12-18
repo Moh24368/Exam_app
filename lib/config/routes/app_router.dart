@@ -8,6 +8,9 @@ import 'package:exam/features/auth/presentation/forget_password/screens/reset_pa
 import 'package:exam/features/auth/presentation/forget_password/screens/verification_code_screen.dart';
 import 'package:exam/features/auth/presentation/signin/screens/signin_screen.dart';
 import 'package:exam/features/auth/presentation/signup/screens/signup_screen.dart';
+import 'package:exam/features/exam/presentation/args/answers_args.dart';
+import 'package:exam/features/exam/presentation/args/score_args.dart';
+import 'package:exam/features/exam/presentation/screens/answers_screen.dart';
 import 'package:exam/features/exam/presentation/screens/exam_screen.dart';
 import 'package:exam/features/exam/presentation/screens/score_screen.dart';
 import 'package:exam/features/home/presentation/screens/home_screen.dart';
@@ -71,21 +74,34 @@ final GoRouter appRouter = GoRouter(
         duration: Duration(minutes: 1),
       ),
     ),
-GoRoute(
-  name: PageRoutesName.score,
-  path: PageRoutePaths.score,
-  builder: (context, state) {
-    final args = state.extra;
+    GoRoute(
+      name: PageRoutesName.score,
+      path: PageRoutePaths.score,
+      builder: (context, state) {
+        final args = state.extra;
 
-    if (args is! ScoreArgs) {
-      return const RouteErrorScreen(
-        message: 'Invalid score screen arguments.',
-      );
-    }
+        if (args is! ScoreArgs) {
+          return const RouteErrorScreen(
+            message: 'Invalid score screen arguments.',
+          );
+        }
 
-    return ScoreScreen(args: args);
-  },
-),
+        return ScoreScreen(args: args);
+      },
+    ),
+    GoRoute(
+      name: PageRoutesName.answers,
+      path: PageRoutePaths.answers,
+      builder: (context, state) {
+        final args = state.extra;
+        if (args is! AnswersArgs) {
+          return const RouteErrorScreen(
+            message: 'Invalid answers screen arguments.',
+          );
+        }
+        return AnswersScreen(args: args);
+      },
+    ),
   ],
   errorBuilder: (context, state) =>
       Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),

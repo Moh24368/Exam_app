@@ -1,7 +1,7 @@
 import 'package:exam/config/routes/page_routes_name.dart';
+import 'package:exam/features/exam/presentation/args/score_args.dart';
 import 'package:exam/features/exam/presentation/cubit/exam_state.dart';
 import 'package:exam/features/exam/presentation/cubit/exam_view_model.dart';
-import 'package:exam/features/exam/presentation/screens/score_screen.dart';
 import 'package:exam/features/exam/presentation/widgets/time_out_dialog.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -60,7 +60,8 @@ class ExamListeners extends StatelessWidget {
             context.pushReplacementNamed(
               PageRoutesName.score,
               extra: ScoreArgs(
-                result: state.submitState.data!,
+                result: state.result!,
+                questions: state.questions,
                 examId: examId,
                 duration: duration,
               ),

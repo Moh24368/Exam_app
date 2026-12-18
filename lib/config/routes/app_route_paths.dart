@@ -8,4 +8,5 @@ abstract class PageRoutePaths {
   static const String home = '/home';
   static const String exam = '/exam';
   static const String score = '/score';
+  static const String answers = '/answers';
 }

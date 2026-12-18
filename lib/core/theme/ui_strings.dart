@@ -82,4 +82,5 @@ class UiStrings {
   static const String exploreTab = 'Explore';
   static const String resultTab = 'Result';
   static const String profileTab = 'Profile';
+  static const String answers = 'Answers';
 }
