@@ -46,10 +46,15 @@ import '../../features/exam/data/datasources/remote/exam_remote_data_source_impl
     as _i165;
 import '../../features/exam/data/repositories/exam_repo_impl.dart' as _i1047;
 import '../../features/exam/domain/repositories/exam_repo.dart' as _i377;
+import '../../features/exam/domain/usecases/check_questions_usecase.dart'
+    as _i374;
 import '../../features/exam/domain/usecases/get_all_subjects_usecase.dart'
     as _i896;
 import '../../features/exam/domain/usecases/get_exam_subject_usecase.dart'
     as _i664;
+import '../../features/exam/domain/usecases/get_questaions_usecase.dart'
+    as _i647;
+import '../../features/exam/presentation/cubit/exam_view_model.dart' as _i388;
 import '../../features/exam/presentation/explore/cubit/explore_view_model.dart'
     as _i688;
 import '../../features/exam/presentation/explore/cubit/subject_exams_view_model.dart'
@@ -105,24 +110,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i740.AuthRemoteDataSource>(
       () => _i790.AuthRemoteDataSourceImpl(gh<_i552.AuthApiClient>()),
     );
-    gh.factory<_i377.ExamRepo>(
-      () => _i1047.ExamsRepoImpl(gh<_i306.ExamRemoteDataSource>()),
-    );
-    gh.factory<_i896.GetAllSubjectsUsecase>(
-      () => _i896.GetAllSubjectsUsecase(gh<_i377.ExamRepo>()),
-    );
-    gh.factory<_i664.GetExamSubjectUsecase>(
-      () => _i664.GetExamSubjectUsecase(gh<_i377.ExamRepo>()),
-    );
-    gh.factory<_i627.SubjectExamsViewModel>(
-      () => _i627.SubjectExamsViewModel(gh<_i664.GetExamSubjectUsecase>()),
-    );
     gh.factory<_i522.ForgotPasswordRemoteDataSource>(
       () => _i904.ForgotPasswordRemoteDataSourceImpl(gh<_i552.AuthApiClient>()),
       registerFor: {_prod},
     );
-    gh.factory<_i688.ExploreViewModel>(
-      () => _i688.ExploreViewModel(gh<_i896.GetAllSubjectsUsecase>()),
+    gh.factory<_i377.ExamRepo>(
+      () => _i1047.ExamRepoImpl(gh<_i306.ExamRemoteDataSource>()),
     );
     gh.factory<_i723.AuthRepo>(
       () => _i662.AuthRepoImpl(
@@ -130,6 +123,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i687.AuthSession>(),
         gh<_i522.ForgotPasswordRemoteDataSource>(),
       ),
+    );
+    gh.factory<_i896.GetAllSubjectsUsecase>(
+      () => _i896.GetAllSubjectsUsecase(gh<_i377.ExamRepo>()),
+    );
+    gh.factory<_i664.GetExamSubjectUsecase>(
+      () => _i664.GetExamSubjectUsecase(gh<_i377.ExamRepo>()),
     );
     gh.factory<_i18.ForgotPasswordUseCase>(
       () => _i18.ForgotPasswordUseCase(gh<_i723.AuthRepo>()),
@@ -143,6 +142,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i435.SigninUsecase>(
       () => _i435.SigninUsecase(gh<_i723.AuthRepo>()),
     );
+    gh.factory<_i627.SubjectExamsViewModel>(
+      () => _i627.SubjectExamsViewModel(gh<_i664.GetExamSubjectUsecase>()),
+    );
     gh.factory<_i28.ForgotPasswordCubit>(
       () => _i28.ForgotPasswordCubit(
         gh<_i18.ForgotPasswordUseCase>(),
@@ -150,14 +152,29 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i18.ResetPasswordUseCase>(),
       ),
     );
+    gh.factory<_i688.ExploreViewModel>(
+      () => _i688.ExploreViewModel(gh<_i896.GetAllSubjectsUsecase>()),
+    );
     gh.factory<_i57.SignupUseCase>(
       () => _i57.SignupUseCase(gh<_i723.AuthRepo>()),
     );
     gh.factory<_i453.SignupViewModel>(
       () => _i453.SignupViewModel(gh<_i57.SignupUseCase>()),
     );
+    gh.factory<_i374.CheckQuestionsUseCase>(
+      () => _i374.CheckQuestionsUseCase(gh<_i377.ExamRepo>()),
+    );
+    gh.factory<_i647.GetQuestionsUseCase>(
+      () => _i647.GetQuestionsUseCase(gh<_i377.ExamRepo>()),
+    );
     gh.factory<_i1064.SigninViewModel>(
       () => _i1064.SigninViewModel(gh<_i435.SigninUsecase>()),
+    );
+    gh.factory<_i388.ExamViewModel>(
+      () => _i388.ExamViewModel(
+        gh<_i647.GetQuestionsUseCase>(),
+        gh<_i374.CheckQuestionsUseCase>(),
+      ),
     );
     return this;
   }

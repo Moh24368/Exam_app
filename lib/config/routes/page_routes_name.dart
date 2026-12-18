@@ -6,10 +6,11 @@ abstract class PageRoutesName {
   static const String verificationcode = 'verificationcode';
   static const String resetpassword = 'resetpassword';
   static const String home = 'home';
-  static const explore = 'explore';
-  static const result = 'result';
-  static const profile = 'profile';
-  static const subjectExams = 'subjectExams';
-  static const startExam = 'startExam';
-  static const exam = 'exam';
+  static const String explore = 'explore';
+  static const String result = 'result';
+  static const String profile = 'profile';
+  static const String subjectExams = 'subjectExams';
+  static const String startExam = 'startExam';
+  static const String exam = 'exam';
+  static const String score = 'score';
 }
