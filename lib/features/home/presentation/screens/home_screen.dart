@@ -1,7 +1,7 @@
 import 'package:exam/core/theme/ui_strings.dart';
 import 'package:exam/features/exam/presentation/explore/screens/explore_screen.dart';
 import 'package:exam/features/home/presentation/screens/profile_screen.dart';
-import 'package:exam/features/home/presentation/screens/result_screen.dart';
+import 'package:exam/features/results/presentation/screens/results_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,7 +16,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> _screens = const [
     ExploreScreen(),
-    ResultScreen(),
+    ResultsScreen(),
     ProfileScreen(),
   ];
 

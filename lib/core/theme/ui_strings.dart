@@ -83,4 +83,12 @@ class UiStrings {
   static const String resultTab = 'Result';
   static const String profileTab = 'Profile';
   static const String answers = 'Answers';
+  static const String results = 'Results';
+  static const String noResultsYet =
+      'No results yet. Finish an exam and it will show up here.';
+
+  static String questionsCount(int count) => '$count Question';
+  static String minutes(int count) => '$count Minutes';
+  static String correctedAnswersIn(int correct, int minutes) =>
+      '$correct corrected answers in $minutes min.';
 }
