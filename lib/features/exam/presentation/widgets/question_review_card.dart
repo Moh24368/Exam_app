@@ -23,44 +23,41 @@ class QuestionReviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return Card(
-  margin: EdgeInsets.zero,
-  elevation: 3,
-  shadowColor: const Color(0x1F000000),
-  color: const Color(0xFFFCFCFC),
-  surfaceTintColor: Colors.transparent,
-  shape: RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(18.r),
-    side: const BorderSide(
-      color: Color(0xFFE8E8E8),
-      width: 1,
-    ),
-  ),
-  child: Padding(
-    padding: EdgeInsets.all(12.w),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          question.text,
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.w500,
-          ),
+      margin: EdgeInsets.zero,
+      elevation: 3,
+      shadowColor: theme.shadowColor,
+      color: colorScheme.surface,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18.r),
+        side: BorderSide(color: colorScheme.outlineVariant, width: 1),
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(12.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              question.text,
+              style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w500),
+            ),
+            SizedBox(height: 16.h),
+            for (final answer in question.answers) ...[
+              AnswerReviewTile(
+                text: answer.text,
+                type: question.type,
+                isSelected: selectedIds.contains(answer.id),
+                status: _statusOf(answer.id),
+              ),
+              SizedBox(height: 12.h),
+            ],
+          ],
         ),
-        SizedBox(height: 16.h),
-        for (final answer in question.answers) ...[
-          AnswerReviewTile(
-            text: answer.text,
-            type: question.type,
-            isSelected: selectedIds.contains(answer.id),
-            status: _statusOf(answer.id),
-          ),
-          SizedBox(height: 12.h),
-        ],
-      ],
-    ),
-  ),
-);
+      ),
+    );
   }
 }
