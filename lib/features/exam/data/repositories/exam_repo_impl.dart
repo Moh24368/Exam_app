@@ -5,8 +5,8 @@ import 'package:exam/features/exam/data/datasources/remote/exam_remote_datasourc
 import 'package:exam/features/exam/data/models/request/answer_submission_model.dart';
 import 'package:exam/features/exam/data/models/request/check_questions_request_body.dart';
 import 'package:exam/features/exam/domain/entities/answer_submission_entity.dart';
+import 'package:exam/features/exam/domain/entities/exam_content_entity.dart';
 import 'package:exam/features/exam/domain/entities/exam_result_entity.dart';
-import 'package:exam/features/exam/domain/entities/question_entity.dart';
 import 'package:exam/features/exam/domain/repositories/exam_repo.dart';
 import 'package:injectable/injectable.dart';
 
@@ -16,13 +16,13 @@ class ExamRepoImpl implements ExamRepo {
 
   ExamRepoImpl(this.remoteDataSource);
 
-  @override
-  Future<BaseResponse<List<QuestionEntity>>> getQuestions(String examId) {
-    return safeApiCall(tag: 'GetQuestions', () async {
-      final response = await remoteDataSource.getQuestions(examId);
-      return response.questions.map((q) => q.toEntity()).toList();
-    });
-  }
+@override
+Future<BaseResponse<ExamContentEntity>> getQuestions(String examId) {
+  return safeApiCall(tag: 'GetQuestions', () async {
+    final response = await remoteDataSource.getQuestions(examId);
+    return response.toEntity();
+  });
+}
 
   @override
   Future<BaseResponse<ExamResultEntity>> checkQuestions({
