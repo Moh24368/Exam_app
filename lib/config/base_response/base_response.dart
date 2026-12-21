@@ -31,6 +31,11 @@ class ErrorBaseResponse<T> extends BaseResponse<T> {
         case DioExceptionType.receiveTimeout:
           return "No Internet";
         case DioExceptionType.badResponse:
+
+          final data = error.response?.data;
+          if (data is Map && data['message'] is String) {
+            return data['message'] as String;
+          }
           int statusCode = error.response?.statusCode ?? 404;
           //404, 403, 500, 400-499, 500+
           return _getStatusCodeErrorMsg(statusCode);

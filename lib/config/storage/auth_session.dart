@@ -21,6 +21,11 @@ class AuthSession {
     }
   }
 
+  Future<void> updateToken(String token) async {
+    final savedToken = await _secureStorageService.getSecuredString(_tokenKey);
+    await saveToken(token, rememberMe: savedToken.isNotEmpty);
+  }
+
   Future<String?> getToken() async {
     if (_sessionToken != null) return _sessionToken;
 

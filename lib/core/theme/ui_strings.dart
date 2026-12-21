@@ -105,5 +105,11 @@ class UiStrings {
     static const String noResultsFound = 'No results found';
     static const String noSubjectsFound = 'No subjects found';
     static const String instructions = 'Instructions';
-
+    
+  static const String update = 'Update';
+  static const String change = 'Change';
+  static const String currentPassword = 'Current password';
+  static const String invalidPassword = 'Invalid password';
+  static const String profileUpdated = 'Profile updated';
+  static const String passwordUpdated = 'Password updated';
 }

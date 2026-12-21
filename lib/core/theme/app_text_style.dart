@@ -38,6 +38,11 @@ abstract class AppTextStyle {
     color: AppColors.blackBase,
   );
 
+  static const TextStyle smallTextButton = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+  );
+
   static const TextStyle errorText = TextStyle(
     fontSize: 12,
     color: AppColors.error,

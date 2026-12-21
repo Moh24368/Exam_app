@@ -40,7 +40,7 @@ abstract class AppTheme {
           color: s.contains(WidgetState.error) ? AppColors.error : AppColors.gray,
         ),
       ),
-      hintStyle: TextStyle(color: AppColors.gray, fontSize: 14.sp),
+      hintStyle: TextStyle(color: AppColors.black20, fontSize: 14.sp),
       errorStyle: TextStyle(color: AppColors.error, fontSize: 12.sp),
       enabledBorder: _outline(AppColors.gray),
       focusedBorder: _outline(AppColors.blue),
@@ -53,7 +53,7 @@ abstract class AppTheme {
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.blue,
         foregroundColor: AppColors.white,
-        disabledBackgroundColor: AppColors.gray,
+        disabledBackgroundColor: AppColors.black30,
         disabledForegroundColor: AppColors.white,
         minimumSize: Size(double.infinity, 48.0.h),
         padding: EdgeInsets.symmetric(vertical: 14.0.h),
