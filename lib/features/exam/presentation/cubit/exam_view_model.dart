@@ -12,9 +12,7 @@ import 'package:exam/features/exam/domain/usecases/check_questions_usecase.dart'
 import 'package:exam/features/exam/domain/usecases/get_questaions_usecase.dart';
 import 'package:exam/features/exam/presentation/cubit/exam_event.dart';
 import 'package:exam/features/exam/presentation/cubit/exam_state.dart';
-import 'package:exam/features/results/domain/entities/attempt_entity.dart';
 import 'package:exam/features/results/domain/usecases/save_attempt_usecase.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -191,8 +189,22 @@ class ExamViewModel extends Cubit<ExamState> {
 
     switch (result) {
       case SuccessBaseResponse(:final data):
-        await _saveAttempt(data, timeTaken);
+        final info = _info;
+        final examId = _lastLoadEvent?.examId;
+
+        if (info != null && examId != null) {
+          await _saveAttemptUseCase(
+            examId: examId,
+            examInfo: info,
+            examDuration: _examDuration,
+            timeTaken: timeTaken,
+            questions: state.questions,
+            result: data,
+          );
+        }
+
         if (isClosed) return;
+
         emit(
           state.copyWith(submitState: BaseState<ExamResultEntity>(data: data)),
         );
@@ -206,30 +218,6 @@ class ExamViewModel extends Cubit<ExamState> {
 
         if (!state.timeUp) _runTimer();
     }
-  }
-
-  Future<void> _saveAttempt(ExamResultEntity result, Duration timeTaken) async {
-    debugPrint('saveAttempt: info=${_info != null}, examId=${_lastLoadEvent?.examId}');
-    final info = _info;
-    final examId = _lastLoadEvent?.examId;
-    if (info == null || examId == null) return;
-
-    final finishedAt = DateTime.now();
-
-    await _saveAttemptUseCase(
-      AttemptEntity(
-        id: finishedAt.microsecondsSinceEpoch.toString(),
-        examId: examId,
-        examTitle: info.title,
-        subjectName: info.subjectName,
-        subjectIconUrl: info.subjectIconUrl,
-        examDuration: _examDuration,
-        timeTaken: timeTaken,
-        finishedAt: finishedAt,
-        questions: state.questions,
-        result: result,
-      ),
-    );
   }
 
   @override

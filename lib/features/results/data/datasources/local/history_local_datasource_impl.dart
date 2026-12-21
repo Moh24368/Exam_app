@@ -1,33 +1,33 @@
 import 'package:exam/features/results/data/datasources/local/history_local_datasource.dart';
-import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:exam/features/results/data/models/attempt_hive_model.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: HistoryLocalDataSource)
 class HistoryLocalDataSourceImpl implements HistoryLocalDataSource {
-  static const String _boxName = 'exam_attempts';
+  final Box<AttemptHiveModel> _box;
 
-  Future<Box<String>> get _box => Hive.openBox<String>(_boxName);
+  HistoryLocalDataSourceImpl(this._box);
 
-  String _key(String userId, String attemptId) => '$userId:$attemptId';
+  String _key(String userId, String examId) => '$userId:$examId';
 
   @override
   Future<void> saveAttempt({
     required String userId,
-    required String attemptId,
-    required String json,
+    required AttemptHiveModel attempt,
   }) async {
-    final box = await _box;
-    await box.put(_key(userId, attemptId), json);
+    await _box.put(_key(userId, attempt.examId), attempt);
   }
 
   @override
-  Future<List<String>> getAttempts(String userId) async {
-    final box = await _box;
+  Future<List<AttemptHiveModel>> getAttempts(String userId) async {
     final prefix = '$userId:';
 
-    return [
-      for (final key in box.keys)
-        if (key is String && key.startsWith(prefix)) box.get(key)!,
-    ];
+    return _box.keys
+        .whereType<String>()
+        .where((key) => key.startsWith(prefix))
+        .map(_box.get)
+        .whereType<AttemptHiveModel>()
+        .toList();
   }
 }

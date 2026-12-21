@@ -6,7 +6,6 @@ import 'package:exam/features/results/data/datasources/local/history_local_datas
 import 'package:exam/features/results/data/mappers/attempt_mapper.dart';
 import 'package:exam/features/results/domain/entities/attempt_entity.dart';
 import 'package:exam/features/results/domain/repositories/history_repo.dart';
-import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: HistoryRepo)
@@ -27,11 +26,12 @@ class HistoryRepoImpl implements HistoryRepo {
   Future<BaseResponse<AttemptEntity>> saveAttempt(AttemptEntity attempt) {
     return safeApiCall(tag: 'SaveAttempt', () async {
       final userId = await _requireUserId();
+
       await _localDataSource.saveAttempt(
         userId: userId,
-        attemptId: attempt.id,
-        json: AttemptMapper.encode(attempt),
+        attempt: AttemptMapper.toHive(attempt),
       );
+
       return attempt;
     });
   }
@@ -40,17 +40,11 @@ class HistoryRepoImpl implements HistoryRepo {
   Future<BaseResponse<List<AttemptEntity>>> getAttempts() {
     return safeApiCall(tag: 'GetAttempts', () async {
       final userId = await _requireUserId();
-      final rawAttempts = await _localDataSource.getAttempts(userId);
+      final storedAttempts = await _localDataSource.getAttempts(userId);
 
-      final attempts = <AttemptEntity>[];
-      for (final raw in rawAttempts) {
-        debugPrint('attempts raw=${rawAttempts.length} decoded=${attempts.length}');
-        try {
-          attempts.add(AttemptMapper.decode(raw));
-        } catch (_) {
-          continue;
-        }
-      }
+      final attempts = storedAttempts
+          .map(AttemptMapper.fromHive)
+          .toList();
 
       attempts.sort((a, b) => b.finishedAt.compareTo(a.finishedAt));
       return attempts;

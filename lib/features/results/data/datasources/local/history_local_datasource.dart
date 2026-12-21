@@ -1,9 +1,10 @@
+import 'package:exam/features/results/data/models/attempt_hive_model.dart';
+
 abstract interface class HistoryLocalDataSource {
   Future<void> saveAttempt({
     required String userId,
-    required String attemptId,
-    required String json,
+    required AttemptHiveModel attempt,
   });
 
-  Future<List<String>> getAttempts(String userId);
+  Future<List<AttemptHiveModel>> getAttempts(String userId);
 }
