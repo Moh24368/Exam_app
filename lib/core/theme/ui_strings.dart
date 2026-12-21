@@ -82,28 +82,28 @@ class UiStrings {
   static const String exploreTab = 'Explore';
   static const String resultTab = 'Result';
   static const String profileTab = 'Profile';
+  static const String answers = 'Answers';
+
   static const String survey = 'Survey';
   static const noExamsAvailable = 'No exams available for this subject yet';
   static const String minutes = 'Minutes';
   static const String question = 'Question';
   static const String tryAgain = 'Try again';
-  
+
   static const stableConnection =
-    'Make sure you have a stable internet connection.';
+      'Make sure you have a stable internet connection.';
   static const doNotCloseApp =
-    'Do not close the app until you submit your answers.';
+      'Do not close the app until you submit your answers.';
 
   static String examHasQuestions(int count) =>
-    'This exam has $count questions.';
-  
+      'This exam has $count questions.';
+
   static String timeToFinish(int duration) =>
-    'You have $duration minutes to finish it.';
+      'You have $duration minutes to finish it.';
 
-    static const String browseBySubject = 'Browse by subject';
-
-    static const String startExam = 'Start Exam';
-    static const String noResultsFound = 'No results found';
-    static const String noSubjectsFound = 'No subjects found';
-    static const String instructions = 'Instructions';
-
+  static const String browseBySubject = 'Browse by subject';
+  static const String startExam = 'Start Exam';
+  static const String noResultsFound = 'No results found';
+  static const String noSubjectsFound = 'No subjects found';
+  static const String instructions = 'Instructions';
 }

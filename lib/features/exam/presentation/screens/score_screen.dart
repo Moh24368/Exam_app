@@ -1,21 +1,11 @@
 import 'package:exam/config/routes/page_routes_name.dart';
 import 'package:exam/core/theme/ui_strings.dart';
-import 'package:exam/features/exam/domain/entities/exam_result_entity.dart';
+import 'package:exam/features/exam/presentation/args/answers_args.dart';
+import 'package:exam/features/exam/presentation/args/score_args.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class ScoreArgs {
-  final ExamResultEntity result;
-  final String examId;
-  final Duration duration;
-
-  const ScoreArgs({
-    required this.result,
-    required this.examId,
-    required this.duration,
-  });
-}
 
 class ScoreScreen extends StatelessWidget {
   final ScoreArgs args;
@@ -80,9 +70,15 @@ class ScoreScreen extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 80.h),
-              const ElevatedButton(
-                onPressed: null,
-                child: Text(UiStrings.showResults),
+              ElevatedButton(
+                onPressed: () => context.pushNamed(
+                  PageRoutesName.answers,
+                  extra: AnswersArgs(
+                    questions: args.questions,
+                    result: args.result,
+                  ),
+                ),
+                child: const Text(UiStrings.showResults),
               ),
               SizedBox(height: 16.h),
               OutlinedButton(

@@ -8,6 +8,9 @@ import 'package:exam/features/auth/presentation/forget_password/screens/reset_pa
 import 'package:exam/features/auth/presentation/forget_password/screens/verification_code_screen.dart';
 import 'package:exam/features/auth/presentation/signin/screens/signin_screen.dart';
 import 'package:exam/features/auth/presentation/signup/screens/signup_screen.dart';
+import 'package:exam/features/exam/presentation/args/answers_args.dart';
+import 'package:exam/features/exam/presentation/args/score_args.dart';
+import 'package:exam/features/exam/presentation/screens/answers_screen.dart';
 import 'package:exam/features/exam/domain/entities/exam_entity.dart';
 import 'package:exam/features/exam/domain/entities/subject_entity.dart';
 import 'package:exam/features/exam/presentation/explore/screens/explore_screen.dart';
@@ -144,6 +147,20 @@ final GoRouter appRouter = GoRouter(
         }
 
         return ScoreScreen(args: args);
+      },
+    ),
+
+    GoRoute(
+      name: PageRoutesName.answers,
+      path: PageRoutePaths.answers,
+      builder: (context, state) {
+        final args = state.extra;
+        if (args is! AnswersArgs) {
+          return const RouteErrorScreen(
+            message: 'Invalid answers screen arguments.',
+          );
+        }
+        return AnswersScreen(args: args);
       },
     ),
   ],
