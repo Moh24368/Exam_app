@@ -11,6 +11,8 @@ import 'package:exam/features/auth/domain/entities/signin_entity.dart';
 import 'package:exam/features/auth/domain/entities/signup_params.dart';
 import 'package:exam/features/auth/domain/entities/user_entity.dart';
 import 'package:exam/features/auth/domain/repositories/auth_repo.dart';
+import 'package:exam/features/profile/data/datasources/local/profile_local_data_source.dart';
+import 'package:exam/features/profile/data/models/response/profile_model.dart';
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: AuthRepo)
@@ -18,11 +20,13 @@ class AuthRepoImpl implements AuthRepo {
   final AuthRemoteDataSource remoteDataSource;
   final AuthSession authSession;
   final ForgotPasswordRemoteDataSource forgotPasswordRemoteDataSource;
+  final ProfileLocalDataSource profileLocalDataSource;
 
   AuthRepoImpl(
     this.remoteDataSource,
     this.authSession,
     this.forgotPasswordRemoteDataSource,
+    this.profileLocalDataSource,
   );
 
   @override
@@ -37,6 +41,18 @@ class AuthRepoImpl implements AuthRepo {
       );
 
       await authSession.saveToken(response.token, rememberMe: rememberMe);
+
+      final user = response.user;
+      await profileLocalDataSource.saveProfile(
+        ProfileModel(
+          id: user.id,
+          username: user.username,
+          firstName: user.firstName,
+          lastName: user.lastName,
+          email: user.email,
+          phone: user.phone,
+        ),
+      );
 
       return SigninEntity(
         token: response.token,
