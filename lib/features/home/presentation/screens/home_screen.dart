@@ -1,53 +1,41 @@
+import 'package:exam/core/theme/app_colors.dart';
 import 'package:exam/core/theme/ui_strings.dart';
-import 'package:exam/features/exam/presentation/explore/screens/explore_screen.dart';
-import 'package:exam/features/home/presentation/screens/profile_screen.dart';
-import 'package:exam/features/home/presentation/screens/result_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatelessWidget {
+  final StatefulNavigationShell navigationShell;
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
+  const HomeScreen({super.key, required this.navigationShell});
 
-class _HomeScreenState extends State<HomeScreen> {
-  int _currentIndex = 0;
-
-  final List<Widget> _screens = const [
-    ExploreScreen(),
-    ResultScreen(),
-    ProfileScreen(),
-  ];
-
-  void _onTabSelected(int index) {
-    setState(() => _currentIndex = index);
+  void _onTabTapped(int index) {
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
-      ),
+      body: navigationShell,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: _onTabSelected,
+        selectedIndex: navigationShell.currentIndex,
+        onDestinationSelected: _onTabTapped,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
+            selectedIcon: Icon(Icons.home, color: AppColors.blueBase),
             label: UiStrings.exploreTab,
           ),
           NavigationDestination(
             icon: Icon(Icons.assignment_outlined),
-            selectedIcon: Icon(Icons.assignment),
+            selectedIcon: Icon(Icons.assignment, color: AppColors.blueBase),
             label: UiStrings.resultTab,
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
+            selectedIcon: Icon(Icons.person, color: AppColors.blueBase),
             label: UiStrings.profileTab,
           ),
         ],
