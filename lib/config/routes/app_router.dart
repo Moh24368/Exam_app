@@ -16,6 +16,10 @@ import 'package:exam/features/exam/presentation/explore/screens/subject_exams_sc
 import 'package:exam/features/exam/presentation/screens/exam_screen.dart';
 import 'package:exam/features/exam/presentation/screens/score_screen.dart';
 import 'package:exam/features/home/presentation/screens/home_screen.dart';
+import 'package:exam/features/profile/presentation/cubit/change_password/change_password_view_model.dart';
+import 'package:exam/features/profile/presentation/cubit/profile/profile_view_model.dart';
+import 'package:exam/features/profile/presentation/cubit/profile/profile_intent.dart';
+import 'package:exam/features/profile/presentation/screens/change_password_screen.dart';
 import 'package:exam/features/profile/presentation/screens/profile_screen.dart';
 import 'package:exam/features/results/presentation/screens/result_screen.dart';
 import 'package:exam/features/splash_screen.dart';
@@ -100,11 +104,23 @@ final GoRouter appRouter = GoRouter(
             GoRoute(
               name: PageRoutesName.profile,
               path: PageRoutePaths.profile,
-              builder: (context, state) => const ProfileScreen(),
+              builder: (context, state) => BlocProvider(
+                create: (_) =>
+                    getIt<ProfileViewModel>()..doIntent(const LoadProfileIntent()),
+                child: const ProfileScreen(),
+              ),
             ),
           ],
         ),
       ],
+    ),
+    GoRoute(
+      name: PageRoutesName.changePassword,
+      path: PageRoutePaths.changePassword,
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<ChangePasswordViewModel>(),
+        child: const ChangePasswordScreen(),
+      ),
     ),
     GoRoute(
       name: PageRoutesName.subjectExams,
