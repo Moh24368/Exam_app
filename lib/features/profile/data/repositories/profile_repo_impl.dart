@@ -1,12 +1,9 @@
 import 'package:exam/config/base_response/base_response.dart';
 import 'package:exam/config/base_response/safe_api_call.dart';
-import 'package:exam/config/network/api_constant.dart';
 import 'package:exam/config/storage/auth_session.dart';
-import 'package:exam/features/profile/data/datasources/local/profile_local_data_source.dart';
 import 'package:exam/features/profile/data/datasources/remote/profile_remote_data_source.dart';
 import 'package:exam/features/profile/data/models/request/change_password_request.dart';
 import 'package:exam/features/profile/data/models/request/edit_profile_request.dart';
-import 'package:exam/features/profile/data/models/response/profile_model.dart';
 import 'package:exam/features/profile/domain/entities/change_password_params.dart';
 import 'package:exam/features/profile/domain/entities/profile_entity.dart';
 import 'package:exam/features/profile/domain/repositories/profile_repo.dart';
@@ -15,31 +12,16 @@ import 'package:injectable/injectable.dart';
 @Injectable(as: ProfileRepo)
 class ProfileRepoImpl implements ProfileRepo {
   final ProfileRemoteDataSource remoteDataSource;
-  final ProfileLocalDataSource localDataSource;
   final AuthSession authSession;
 
-  ProfileRepoImpl(
-    this.remoteDataSource,
-    this.localDataSource,
-    this.authSession,
-  );
+  ProfileRepoImpl(this.remoteDataSource, this.authSession);
 
   @override
-  Future<BaseResponse<ProfileEntity>> getProfile() async {
-    final result = await safeApiCall<ProfileModel?>(
-      tag: 'GetSavedProfile',
-      () async => localDataSource.getProfile(),
-    );
-
-    if (result is SuccessBaseResponse<ProfileModel?>) {
-      final profile = result.data;
-      if (profile != null) {
-        return SuccessBaseResponse<ProfileEntity>(data: profile.toEntity());
-      }
-    }
-    return ErrorBaseResponse<ProfileEntity>.fromErrorMsg(
-      ApiConstants.noSavedProfileMsg,
-    );
+  Future<BaseResponse<ProfileEntity>> getProfile() {
+    return safeApiCall(tag: 'GetProfile', () async {
+      final response = await remoteDataSource.getProfile();
+      return response.user.toEntity();
+    });
   }
 
   @override
@@ -53,7 +35,6 @@ class ProfileRepoImpl implements ProfileRepo {
           phone: profile.phone,
         ),
       );
-      await localDataSource.saveProfile(response.user);
       return response.user.toEntity();
     });
   }
@@ -71,5 +52,13 @@ class ProfileRepoImpl implements ProfileRepo {
       await authSession.updateToken(response.token);
       return response.message ?? '';
     });
+  }
+
+  @override
+  Future<BaseResponse<bool>> logout() async {
+    await safeApiCall(tag: 'Logout', () => remoteDataSource.logout());
+
+    await authSession.clearToken();
+    return SuccessBaseResponse(data: true);
   }
 }

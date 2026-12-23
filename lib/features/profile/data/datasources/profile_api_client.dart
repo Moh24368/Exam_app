@@ -4,6 +4,7 @@ import 'package:exam/features/profile/data/models/request/change_password_reques
 import 'package:exam/features/profile/data/models/request/edit_profile_request.dart';
 import 'package:exam/features/profile/data/models/response/change_password_response.dart';
 import 'package:exam/features/profile/data/models/response/edit_profile_response.dart';
+import 'package:exam/features/profile/data/models/response/profile_response.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -14,6 +15,12 @@ part 'profile_api_client.g.dart';
 abstract class ProfileApiClient {
   @factoryMethod
   factory ProfileApiClient(Dio dio) = _ProfileApiClient;
+
+  @GET(ApiConstants.profileData)
+  Future<ProfileResponse> getProfile();
+
+  @GET(ApiConstants.logout)
+  Future<void> logout();
 
   @PUT(ApiConstants.editProfile)
   Future<EditProfileResponse> editProfile(
