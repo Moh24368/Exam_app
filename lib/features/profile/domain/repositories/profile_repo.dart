@@ -9,4 +9,6 @@ abstract interface class ProfileRepo {
   Future<BaseResponse<ProfileEntity>> editProfile(ProfileEntity profile);
 
   Future<BaseResponse<String>> changePassword(ChangePasswordParams params);
+
+  Future<BaseResponse<bool>> logout();
 }
