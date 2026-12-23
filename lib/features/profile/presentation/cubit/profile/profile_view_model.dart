@@ -3,6 +3,7 @@ import 'package:exam/config/base_state/base_state.dart';
 import 'package:exam/features/profile/domain/entities/profile_entity.dart';
 import 'package:exam/features/profile/domain/usecases/edit_profile_usecase.dart';
 import 'package:exam/features/profile/domain/usecases/get_profile_usecase.dart';
+import 'package:exam/features/profile/domain/usecases/logout_usecase.dart';
 import 'package:exam/features/profile/presentation/cubit/profile/profile_intent.dart';
 import 'package:exam/features/profile/presentation/cubit/profile/profile_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,9 +13,13 @@ import 'package:injectable/injectable.dart';
 class ProfileViewModel extends Cubit<ProfileState> {
   final GetProfileUseCase _getProfileUseCase;
   final EditProfileUseCase _editProfileUseCase;
+  final LogoutUseCase _logoutUseCase;
 
-  ProfileViewModel(this._getProfileUseCase, this._editProfileUseCase)
-    : super(const ProfileState());
+  ProfileViewModel(
+    this._getProfileUseCase,
+    this._editProfileUseCase,
+    this._logoutUseCase,
+  ) : super(const ProfileState());
 
   Future<void> doIntent(ProfileIntent intent) async {
     switch (intent) {
@@ -24,6 +29,8 @@ class ProfileViewModel extends Cubit<ProfileState> {
         _changeForm(intent.draft);
       case SubmitProfileIntent():
         await _updateProfile();
+      case LogoutIntent():
+        await _logout();
     }
   }
 
@@ -55,7 +62,7 @@ class ProfileViewModel extends Cubit<ProfileState> {
   }
 
   void _changeForm(ProfileEntity draft) {
-    if (state.isUpdating) return;
+    if (state.isBusy) return;
     emit(
       state.copyWith(
         updateState: const BaseState<ProfileEntity>(),
@@ -89,6 +96,25 @@ class ProfileViewModel extends Cubit<ProfileState> {
         emit(
           state.copyWith(
             updateState: BaseState<ProfileEntity>(errMsg: result.errMessage),
+          ),
+        );
+    }
+  }
+
+  Future<void> _logout() async {
+    if (state.isBusy) return;
+    emit(state.copyWith(logoutState: const BaseState<bool>(isLoading: true)));
+
+    final result = await _logoutUseCase();
+    if (isClosed) return;
+
+    switch (result) {
+      case SuccessBaseResponse<bool>():
+        emit(state.copyWith(logoutState: const BaseState<bool>(data: true)));
+      case ErrorBaseResponse<bool>():
+        emit(
+          state.copyWith(
+            logoutState: BaseState<bool>(errMsg: result.errMessage),
           ),
         );
     }

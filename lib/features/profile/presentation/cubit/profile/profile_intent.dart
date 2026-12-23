@@ -17,3 +17,7 @@ class ProfileFormChangedIntent extends ProfileIntent {
 class SubmitProfileIntent extends ProfileIntent {
   const SubmitProfileIntent();
 }
+
+class LogoutIntent extends ProfileIntent {
+  const LogoutIntent();
+}

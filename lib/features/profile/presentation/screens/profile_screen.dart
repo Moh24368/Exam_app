@@ -21,41 +21,87 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: ProfileAppBar(
-        title: UiStrings.profileTab,
-        showBack: false,
+    return BlocListener<ProfileViewModel, ProfileState>(
+      listenWhen: (previous, current) =>
+          previous.logoutState != current.logoutState,
+      listener: (context, state) {
+        final logoutState = state.logoutState;
+        if (logoutState.data == true) {
+          context.goNamed(PageRoutesName.login);
+        } else if (logoutState.errMsg != null) {
+          _showMessage(context, logoutState.errMsg!);
+        }
+      },
+      child: Scaffold(
+        appBar: const ProfileAppBar(
+          title: UiStrings.profileTab,
+          showBack: false,
+          actions: [_LogoutButton()],
+        ),
+        body: BlocBuilder<ProfileViewModel, ProfileState>(
+          buildWhen: (previous, current) =>
+              previous.profileState != current.profileState,
+          builder: (context, state) {
+            final profile = state.profile;
+            if (profile != null) return _ProfileForm(profile: profile);
+
+            final errMsg = state.profileState.errMsg;
+            if (errMsg != null) {
+              return ErrorView(
+                message: errMsg,
+                onRetry: () => context.read<ProfileViewModel>().doIntent(
+                  const LoadProfileIntent(),
+                ),
+              );
+            }
+            return const Center(child: CircularProgressIndicator());
+          },
+      ),
+      ),
+    );
+  }
+}
+
+class _LogoutButton extends StatelessWidget {
+  const _LogoutButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final isBusy = context.select(
+      (ProfileViewModel viewModel) => viewModel.state.isBusy,
+    );
+
+    return Padding(
+      padding: EdgeInsets.only(right: 8.w),
+      child: IconButton(
+        tooltip: UiStrings.logout,
+        icon: Icon(Icons.logout, size: 22.r),
+        onPressed: isBusy ? null : () => _confirmLogout(context),
+      ),
+    );
+  }
+
+  Future<void> _confirmLogout(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text(UiStrings.logoutTitle),
+        content: const Text(UiStrings.logoutMessage),
         actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 8.w),
-            child: IconButton(
-              tooltip: UiStrings.login,
-              icon: Icon(Icons.logout, size: 22.r),
-              onPressed: () => context.goNamed(PageRoutesName.login),
-            ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text(UiStrings.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text(UiStrings.logout),
           ),
         ],
       ),
-      body: BlocBuilder<ProfileViewModel, ProfileState>(
-        buildWhen: (previous, current) =>
-            previous.profileState != current.profileState,
-        builder: (context, state) {
-          final profile = state.profile;
-          if (profile != null) return _ProfileForm(profile: profile);
-
-          final errMsg = state.profileState.errMsg;
-          if (errMsg != null) {
-            return ErrorView(
-              message: errMsg,
-              onRetry: () => context.read<ProfileViewModel>().doIntent(
-                const LoadProfileIntent(),
-              ),
-            );
-          }
-          return const Center(child: CircularProgressIndicator());
-        },
-      ),
     );
+
+    if (confirmed != true || !context.mounted) return;
+    context.read<ProfileViewModel>().doIntent(const LogoutIntent());
   }
 }
 
@@ -148,7 +194,7 @@ class _ProfileFormState extends State<_ProfileForm> {
                       controller: _firstName,
                       label: UiStrings.firstName,
                       validator: AppValidators.firstName,
-                      readOnly: state.isUpdating,
+                      readOnly: state.isBusy,
                       onChanged: _onChanged,
                     ),
                   ),
@@ -158,7 +204,7 @@ class _ProfileFormState extends State<_ProfileForm> {
                       controller: _lastName,
                       label: UiStrings.lastName,
                       validator: AppValidators.lastName,
-                      readOnly: state.isUpdating,
+                      readOnly: state.isBusy,
                       onChanged: _onChanged,
                     ),
                   ),
@@ -170,12 +216,12 @@ class _ProfileFormState extends State<_ProfileForm> {
                 label: UiStrings.email,
                 validator: AppValidators.email,
                 keyboardType: TextInputType.emailAddress,
-                readOnly: state.isUpdating,
+                readOnly: state.isBusy,
                 onChanged: _onChanged,
               ),
               SizedBox(height: 24.h),
               ProfilePasswordField(
-                onChangePressed: state.isUpdating
+                onChangePressed: state.isBusy
                     ? null
                     : () => context.pushNamed(PageRoutesName.changePassword),
               ),
@@ -186,7 +232,7 @@ class _ProfileFormState extends State<_ProfileForm> {
                 validator: AppValidators.phone,
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.done,
-                readOnly: state.isUpdating,
+                readOnly: state.isBusy,
                 onChanged: _onChanged,
               ),
               SizedBox(height: 48.h),
