@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
+  await ScreenUtil.ensureScreenSize();
   runApp(const MyApp());
 }
 
