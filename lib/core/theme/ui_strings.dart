@@ -112,4 +112,8 @@ class UiStrings {
   static const String invalidPassword = 'Invalid password';
   static const String profileUpdated = 'Profile updated';
   static const String passwordUpdated = 'Password updated';
+  static const String logout = 'Logout';
+  static const String logoutTitle = 'Log out?';
+  static const String logoutMessage = 'Are you sure you want to log out?';
+  static const String cancel = 'Cancel';
 }
