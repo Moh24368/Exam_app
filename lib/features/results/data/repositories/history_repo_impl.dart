@@ -29,7 +29,7 @@ class HistoryRepoImpl implements HistoryRepo {
 
       await _localDataSource.saveAttempt(
         userId: userId,
-        attempt: AttemptMapper.toHive(attempt),
+        attempt: AttemptMapper.toLocalDb(attempt),
       );
 
       return attempt;
@@ -42,9 +42,7 @@ class HistoryRepoImpl implements HistoryRepo {
       final userId = await _requireUserId();
       final storedAttempts = await _localDataSource.getAttempts(userId);
 
-      final attempts = storedAttempts
-          .map(AttemptMapper.fromHive)
-          .toList();
+      final attempts = storedAttempts.map(AttemptMapper.fromLocalDb).toList();
 
       attempts.sort((a, b) => b.finishedAt.compareTo(a.finishedAt));
       return attempts;

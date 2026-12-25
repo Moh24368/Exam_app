@@ -13,6 +13,7 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:hive_ce/hive.dart' as _i738;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
@@ -39,6 +40,33 @@ import '../../features/auth/presentation/signin/cubit/signin_view_model.dart'
     as _i1064;
 import '../../features/auth/presentation/signup/cubit/signup_view_model.dart'
     as _i453;
+import '../../features/exam/data/datasources/exam_api_client.dart' as _i650;
+import '../../features/exam/data/datasources/remote/exam_remote_datasource.dart'
+    as _i454;
+import '../../features/exam/data/datasources/remote/exam_remote_datasource_impl.dart'
+    as _i948;
+import '../../features/exam/data/repositories/exam_repo_impl.dart' as _i1047;
+import '../../features/exam/domain/repositories/exam_repo.dart' as _i377;
+import '../../features/exam/domain/usecases/check_questions_usecase.dart'
+    as _i374;
+import '../../features/exam/domain/usecases/get_questaions_usecase.dart'
+    as _i647;
+import '../../features/exam/presentation/cubit/exam_view_model.dart' as _i388;
+import '../../features/results/data/datasources/local/history_local_datasource.dart'
+    as _i654;
+import '../../features/results/data/datasources/local/history_local_datasource_impl.dart'
+    as _i792;
+import '../../features/results/data/models/exam_attempt_local_model.dart'
+    as _i6;
+import '../../features/results/data/repositories/history_repo_impl.dart'
+    as _i993;
+import '../../features/results/domain/repositories/history_repo.dart' as _i311;
+import '../../features/results/domain/usecases/get_attempts_usecase.dart'
+    as _i751;
+import '../../features/results/domain/usecases/save_attempt_usecase.dart'
+    as _i570;
+import '../../features/results/presentation/cubit/results_view_model.dart'
+    as _i411;
 import '../network/dio_module.dart' as _i614;
 import '../storage/auth_session.dart' as _i687;
 import '../storage/secure_storage_service.dart' as _i666;
@@ -61,6 +89,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => storageModule.sharedPreferences,
       preResolve: true,
     );
+    await gh.factoryAsync<_i738.Box<_i6.ExamAttemptLocalModel>>(
+      () => storageModule.attemptBox,
+      preResolve: true,
+    );
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => storageModule.secureStorage,
     );
@@ -74,19 +106,48 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i31.SharedPreferencesHelper>(
       () => _i31.SharedPreferencesHelper(gh<_i460.SharedPreferences>()),
     );
+    gh.factory<_i654.HistoryLocalDataSource>(
+      () => _i792.HistoryLocalDataSourceImpl(
+        gh<_i738.Box<_i6.ExamAttemptLocalModel>>(),
+      ),
+    );
     gh.lazySingleton<_i687.AuthSession>(
       () => _i687.AuthSession(gh<_i666.SecureStorageService>()),
+    );
+    gh.factory<_i311.HistoryRepo>(
+      () => _i993.HistoryRepoImpl(
+        gh<_i654.HistoryLocalDataSource>(),
+        gh<_i687.AuthSession>(),
+      ),
     );
     gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i687.AuthSession>()));
     gh.lazySingleton<_i552.AuthApiClient>(
       () => _i552.AuthApiClient(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i650.ExamApiClient>(
+      () => _i650.ExamApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i740.AuthRemoteDataSource>(
       () => _i790.AuthRemoteDataSourceImpl(gh<_i552.AuthApiClient>()),
+    );
+    gh.factory<_i454.ExamRemoteDataSource>(
+      () => _i948.ExamRemoteDataSourceImpl(gh<_i650.ExamApiClient>()),
     );
     gh.factory<_i522.ForgotPasswordRemoteDataSource>(
       () => _i904.ForgotPasswordRemoteDataSourceImpl(gh<_i552.AuthApiClient>()),
       registerFor: {_prod},
+    );
+    gh.factory<_i751.GetAttemptsUseCase>(
+      () => _i751.GetAttemptsUseCase(gh<_i311.HistoryRepo>()),
+    );
+    gh.factory<_i570.SaveAttemptUseCase>(
+      () => _i570.SaveAttemptUseCase(gh<_i311.HistoryRepo>()),
+    );
+    gh.factory<_i411.ResultsViewModel>(
+      () => _i411.ResultsViewModel(gh<_i751.GetAttemptsUseCase>()),
+    );
+    gh.factory<_i377.ExamRepo>(
+      () => _i1047.ExamRepoImpl(gh<_i454.ExamRemoteDataSource>()),
     );
     gh.factory<_i723.AuthRepo>(
       () => _i662.AuthRepoImpl(
@@ -120,8 +181,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i453.SignupViewModel>(
       () => _i453.SignupViewModel(gh<_i57.SignupUseCase>()),
     );
+    gh.factory<_i374.CheckQuestionsUseCase>(
+      () => _i374.CheckQuestionsUseCase(gh<_i377.ExamRepo>()),
+    );
+    gh.factory<_i647.GetQuestionsUseCase>(
+      () => _i647.GetQuestionsUseCase(gh<_i377.ExamRepo>()),
+    );
     gh.factory<_i1064.SigninViewModel>(
       () => _i1064.SigninViewModel(gh<_i435.SigninUsecase>()),
+    );
+    gh.factory<_i388.ExamViewModel>(
+      () => _i388.ExamViewModel(
+        gh<_i647.GetQuestionsUseCase>(),
+        gh<_i374.CheckQuestionsUseCase>(),
+        gh<_i570.SaveAttemptUseCase>(),
+      ),
     );
     return this;
   }

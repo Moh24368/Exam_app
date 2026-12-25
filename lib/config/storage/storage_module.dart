@@ -1,6 +1,5 @@
-
 import 'package:exam/core/constants/database_constants.dart';
-import 'package:exam/features/results/data/models/attempt_hive_model.dart';
+import 'package:exam/features/results/data/models/exam_attempt_local_model.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
@@ -16,6 +15,6 @@ abstract class StorageModule {
   FlutterSecureStorage get secureStorage => const FlutterSecureStorage();
 
   @preResolve
-  Future<Box<AttemptHiveModel>> get attemptBox =>
-      Hive.openBox<AttemptHiveModel>(DatabaseConstants.examAttemptsBox);
+  Future<Box<ExamAttemptLocalModel>> get attemptBox =>
+      Hive.openBox<ExamAttemptLocalModel>(DatabaseConstants.examAttemptsBox);
 }

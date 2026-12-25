@@ -3,14 +3,14 @@ import 'package:exam/features/exam/domain/entities/exam_result_entity.dart';
 import 'package:exam/features/exam/domain/entities/question_entity.dart';
 import 'package:exam/features/exam/domain/entities/question_result_entity.dart';
 import 'package:exam/features/exam/domain/enums/question_type.dart';
-import 'package:exam/features/results/data/models/attempt_hive_model.dart';
-import 'package:exam/features/results/data/models/question_hive_model.dart';
-import 'package:exam/features/results/data/models/question_result_hive_model.dart';
+import 'package:exam/features/results/data/models/exam_attempt_local_model.dart';
+import 'package:exam/features/results/data/models/question_local_model.dart';
+import 'package:exam/features/results/data/models/question_result_local_model.dart';
 import 'package:exam/features/results/domain/entities/attempt_entity.dart';
 
 abstract final class AttemptMapper {
-  static AttemptHiveModel toHive(AttemptEntity attempt) {
-    return AttemptHiveModel(
+  static ExamAttemptLocalModel toLocalDb(AttemptEntity attempt) {
+    return ExamAttemptLocalModel(
       id: attempt.id,
       examId: attempt.examId,
       examTitle: attempt.examTitle,
@@ -19,15 +19,15 @@ abstract final class AttemptMapper {
       examDurationInSeconds: attempt.examDuration.inSeconds,
       timeTakenInSeconds: attempt.timeTaken.inSeconds,
       finishedAtMilliseconds: attempt.finishedAt.millisecondsSinceEpoch,
-      questions: attempt.questions.map(_questionToHive).toList(),
-      results: attempt.result.results.map(_resultToHive).toList(),
+      questions: attempt.questions.map(_questionToLocalDb).toList(),
+      results: attempt.result.results.map(_resultToLocalDb).toList(),
       correctCount: attempt.result.correctCount,
       incorrectCount: attempt.result.incorrectCount,
       percentage: double.parse(attempt.result.percentage.replaceAll('%', '')),
     );
   }
 
-  static AttemptEntity fromHive(AttemptHiveModel model) {
+  static AttemptEntity fromLocalDb(ExamAttemptLocalModel model) {
     return AttemptEntity(
       id: model.id,
       examId: model.examId,
@@ -39,9 +39,9 @@ abstract final class AttemptMapper {
       finishedAt: DateTime.fromMillisecondsSinceEpoch(
         model.finishedAtMilliseconds,
       ),
-      questions: model.questions.map(_questionFromHive).toList(),
+      questions: model.questions.map(_questionFromLocalDb).toList(),
       result: ExamResultEntity(
-        results: model.results.map(_resultFromHive).toList(),
+        results: model.results.map(_resultFromLocalDb).toList(),
         correctCount: model.correctCount,
         incorrectCount: model.incorrectCount,
         percentage: '${model.percentage}%',
@@ -49,19 +49,19 @@ abstract final class AttemptMapper {
     );
   }
 
-  static QuestionHiveModel _questionToHive(QuestionEntity question) {
-    return QuestionHiveModel(
+  static QuestionLocalModel _questionToLocalDb(QuestionEntity question) {
+    return QuestionLocalModel(
       id: question.id,
       text: question.text,
       type: question.type.index,
       answers: question.answers
-          .map((answer) => AnswerHiveModel(id: answer.id, text: answer.text))
+          .map((answer) => AnswerLocalModel(id: answer.id, text: answer.text))
           .toList(),
       correctAnswerIds: question.correctAnswerIds,
     );
   }
 
-  static QuestionEntity _questionFromHive(QuestionHiveModel model) {
+  static QuestionEntity _questionFromLocalDb(QuestionLocalModel model) {
     return QuestionEntity(
       id: model.id,
       text: model.text,
@@ -73,8 +73,10 @@ abstract final class AttemptMapper {
     );
   }
 
-  static QuestionResultHiveModel _resultToHive(QuestionResultEntity result) {
-    return QuestionResultHiveModel(
+  static QuestionResultLocalModel _resultToLocalDb(
+    QuestionResultEntity result,
+  ) {
+    return QuestionResultLocalModel(
       questionId: result.questionId,
       selectedAnswerIds: result.selectedAnswerIds.toList(),
       correctAnswerIds: result.correctAnswerIds.toList(),
@@ -82,7 +84,9 @@ abstract final class AttemptMapper {
     );
   }
 
-  static QuestionResultEntity _resultFromHive(QuestionResultHiveModel model) {
+  static QuestionResultEntity _resultFromLocalDb(
+    QuestionResultLocalModel model,
+  ) {
     return QuestionResultEntity(
       questionId: model.questionId,
       selectedAnswerIds: model.selectedAnswerIds.toSet(),
