@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 import 'package:exam/config/routes/page_routes_name.dart';
 import 'package:exam/core/theme/app_colors.dart';
 import 'package:exam/core/theme/ui_strings.dart';
@@ -28,10 +29,7 @@ class AttemptCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12.r),
-        side: const BorderSide(
-          color: AppColors.lightBlue,
-          width: 0.8,
-        ),
+        side: const BorderSide(color: AppColors.lightBlue, width: 0.8),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12.r),
@@ -66,7 +64,9 @@ class AttemptCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          UiStrings.minutes(attempt.examDuration.inMinutes),
+                          UiStrings.minutesCount(
+                            attempt.examDuration.inMinutes,
+                          ),
                           style: TextStyle(fontSize: 13.sp),
                         ),
                       ],
@@ -74,10 +74,7 @@ class AttemptCard extends StatelessWidget {
                     SizedBox(height: 4.h),
                     Text(
                       UiStrings.questionsCount(attempt.totalQuestions),
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        color: AppColors.gray,
-                      ),
+                      style: TextStyle(fontSize: 13.sp, color: AppColors.gray),
                     ),
                     SizedBox(height: 8.h),
                     Text(

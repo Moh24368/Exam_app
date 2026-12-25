@@ -11,15 +11,25 @@ import 'package:exam/features/auth/presentation/signup/screens/signup_screen.dar
 import 'package:exam/features/exam/presentation/args/answers_args.dart';
 import 'package:exam/features/exam/presentation/args/score_args.dart';
 import 'package:exam/features/exam/presentation/screens/answers_screen.dart';
+import 'package:exam/features/exam/domain/entities/exam_entity.dart';
+import 'package:exam/features/exam/domain/entities/subject_entity.dart';
+import 'package:exam/features/exam/presentation/explore/screens/explore_screen.dart';
+import 'package:exam/features/exam/presentation/explore/screens/start_exam_screen.dart';
+import 'package:exam/features/exam/presentation/explore/screens/subject_exams_screen.dart';
 import 'package:exam/features/exam/presentation/screens/exam_screen.dart';
 import 'package:exam/features/exam/presentation/screens/score_screen.dart';
 import 'package:exam/features/home/presentation/screens/home_screen.dart';
+import 'package:exam/features/profile/presentation/screens/profile_screen.dart';
+import 'package:exam/features/results/presentation/screens/result_screen.dart';
 import 'package:exam/features/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+
 final GoRouter appRouter = GoRouter(
+  navigatorKey: _rootNavigatorKey,
   initialLocation: PageRoutePaths.splash,
   routes: [
     GoRoute(
@@ -64,15 +74,65 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       name: PageRoutesName.home,
       path: PageRoutePaths.home,
-      builder: (context, state) => const HomeScreen(),
+      redirect: (context, state) => PageRoutePaths.explore,
+    ),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) =>
+          HomeScreen(navigationShell: navigationShell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              name: PageRoutesName.explore,
+              path: PageRoutePaths.explore,
+              builder: (context, state) => const ExploreScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              name: PageRoutesName.result,
+              path: PageRoutePaths.result,
+              builder: (context, state) => const ResultScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              name: PageRoutesName.profile,
+              path: PageRoutePaths.profile,
+              builder: (context, state) => const ProfileScreen(),
+            ),
+          ],
+        ),
+      ],
+    ),
+    GoRoute(
+      name: PageRoutesName.subjectExams,
+      path: PageRoutePaths.subjectExams,
+      builder: (context, state) =>
+          SubjectExamsScreen(subject: state.extra as SubjectEntity),
+    ),
+    GoRoute(
+      name: PageRoutesName.startExam,
+      path: PageRoutePaths.startExam,
+      builder: (context, state) {
+        final args = state.extra as StartExamArgs;
+        return StartExamScreen(exam: args.exam, subject: args.subject);
+      },
     ),
     GoRoute(
       name: PageRoutesName.exam,
       path: PageRoutePaths.exam,
-      builder: (context, state) => const ExamScreen(
-        examId: '69d980117c82914570305dd5',
-        duration: Duration(minutes: 1),
-      ),
+      builder: (context, state) {
+        final exam = state.extra as ExamEntity;
+        return ExamScreen(
+          examId: exam.id,
+          duration: Duration(minutes: exam.duration),
+        );
+      },
     ),
     GoRoute(
       name: PageRoutesName.score,
@@ -89,6 +149,7 @@ final GoRouter appRouter = GoRouter(
         return ScoreScreen(args: args);
       },
     ),
+
     GoRoute(
       name: PageRoutesName.answers,
       path: PageRoutePaths.answers,
