@@ -1,5 +1,6 @@
 class UiStrings {
   UiStrings._();
+
   static const String appName = 'Elevate';
   static const String email = 'Email';
   static const String password = 'Password';
@@ -58,6 +59,7 @@ class UiStrings {
   static const String newPasswordHint = 'Enter your password';
   static const String confirmPasswordLabel = 'Confirm password';
   static const String confirmPasswordHint = 'Confirm password';
+
   static const String exam = 'Exam';
   static const String back = 'Back';
   static const String next = 'Next';
@@ -79,20 +81,33 @@ class UiStrings {
 
   static String questionProgress(int current, int total) =>
       'Question $current of $total';
+
   static const String exploreTab = 'Explore';
   static const String resultTab = 'Result';
   static const String profileTab = 'Profile';
   static const String answers = 'Answers';
 
+  // Results
+  static const String results = 'Results';
+  static const String noResultsYet =
+      'No results yet. Finish an exam and it will show up here.';
+
+  static String questionsCount(int count) => '$count Question';
+  static String minutesCount(int count) => '$count Minutes';
+  static String correctedAnswersIn(int correct, int minutes) =>
+      '$correct corrected answers in $minutes min.';
+
+  // Explore
   static const String survey = 'Survey';
-  static const noExamsAvailable = 'No exams available for this subject yet';
+  static const String noExamsAvailable =
+      'No exams available for this subject yet';
   static const String minutes = 'Minutes';
   static const String question = 'Question';
   static const String tryAgain = 'Try again';
 
-  static const stableConnection =
+  static const String stableConnection =
       'Make sure you have a stable internet connection.';
-  static const doNotCloseApp =
+  static const String doNotCloseApp =
       'Do not close the app until you submit your answers.';
 
   static String examHasQuestions(int count) =>

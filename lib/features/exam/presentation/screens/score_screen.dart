@@ -6,7 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-
 class ScoreScreen extends StatelessWidget {
   final ScoreArgs args;
 
@@ -95,8 +94,10 @@ class ScoreScreen extends StatelessWidget {
   void _startAgain(BuildContext context) {
     context.pushReplacementNamed(
       PageRoutesName.exam,
-      pathParameters: {'examId': args.examId},
-      queryParameters: {'duration': args.duration.inMinutes.toString()},
+      queryParameters: {
+        'examId': args.examId,
+        'duration': args.duration.inMinutes.toString(),
+      },
     );
   }
 }

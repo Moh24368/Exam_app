@@ -4,6 +4,7 @@ import 'package:exam/config/base_response/base_response.dart';
 import 'package:exam/config/base_state/base_state.dart';
 import 'package:exam/core/theme/ui_strings.dart';
 import 'package:exam/features/exam/domain/entities/check_questions_parms.dart';
+import 'package:exam/features/exam/domain/entities/exam_info_entity.dart';
 import 'package:exam/features/exam/domain/entities/exam_result_entity.dart';
 import 'package:exam/features/exam/domain/entities/question_entity.dart';
 import 'package:exam/features/exam/domain/enums/question_type.dart';
@@ -11,6 +12,7 @@ import 'package:exam/features/exam/domain/usecases/check_questions_usecase.dart'
 import 'package:exam/features/exam/domain/usecases/get_questaions_usecase.dart';
 import 'package:exam/features/exam/presentation/cubit/exam_event.dart';
 import 'package:exam/features/exam/presentation/cubit/exam_state.dart';
+import 'package:exam/features/results/domain/usecases/save_attempt_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -18,9 +20,14 @@ import 'package:injectable/injectable.dart';
 class ExamViewModel extends Cubit<ExamState> {
   final GetQuestionsUseCase _getQuestionsUseCase;
   final CheckQuestionsUseCase _checkQuestionsUseCase;
+  final SaveAttemptUseCase _saveAttemptUseCase;
+  ExamInfoEntity? _info;
 
-  ExamViewModel(this._getQuestionsUseCase, this._checkQuestionsUseCase)
-    : super(const ExamState());
+  ExamViewModel(
+    this._getQuestionsUseCase,
+    this._checkQuestionsUseCase,
+    this._saveAttemptUseCase,
+  ) : super(const ExamState());
 
   Timer? _timer;
   LoadExamEvent? _lastLoadEvent;
@@ -66,7 +73,7 @@ class ExamViewModel extends Cubit<ExamState> {
 
     switch (result) {
       case SuccessBaseResponse(:final data):
-        if (data.isEmpty) {
+        if (data.questions.isEmpty) {
           emit(
             state.copyWith(
               questionsState: const BaseState<List<QuestionEntity>>(
@@ -77,11 +84,15 @@ class ExamViewModel extends Cubit<ExamState> {
           return;
         }
 
+        _info = data.info;
+
         _endTime = DateTime.now().add(_examDuration);
 
         emit(
           state.copyWith(
-            questionsState: BaseState<List<QuestionEntity>>(data: data),
+            questionsState: BaseState<List<QuestionEntity>>(
+              data: data.questions,
+            ),
           ),
         );
 
@@ -178,6 +189,22 @@ class ExamViewModel extends Cubit<ExamState> {
 
     switch (result) {
       case SuccessBaseResponse(:final data):
+        final info = _info;
+        final examId = _lastLoadEvent?.examId;
+
+        if (info != null && examId != null) {
+          await _saveAttemptUseCase(
+            examId: examId,
+            examInfo: info,
+            examDuration: _examDuration,
+            timeTaken: timeTaken,
+            questions: state.questions,
+            result: data,
+          );
+        }
+
+        if (isClosed) return;
+
         emit(
           state.copyWith(submitState: BaseState<ExamResultEntity>(data: data)),
         );

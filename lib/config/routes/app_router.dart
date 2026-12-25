@@ -20,7 +20,7 @@ import 'package:exam/features/exam/presentation/screens/exam_screen.dart';
 import 'package:exam/features/exam/presentation/screens/score_screen.dart';
 import 'package:exam/features/home/presentation/screens/home_screen.dart';
 import 'package:exam/features/profile/presentation/screens/profile_screen.dart';
-import 'package:exam/features/results/presentation/screens/result_screen.dart';
+import 'package:exam/features/results/presentation/screens/results_screen.dart';
 import 'package:exam/features/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -94,7 +94,7 @@ final GoRouter appRouter = GoRouter(
             GoRoute(
               name: PageRoutesName.result,
               path: PageRoutePaths.result,
-              builder: (context, state) => const ResultScreen(),
+              builder: (context, state) => const ResultsScreen(),
             ),
           ],
         ),
@@ -127,10 +127,21 @@ final GoRouter appRouter = GoRouter(
       name: PageRoutesName.exam,
       path: PageRoutePaths.exam,
       builder: (context, state) {
-        final exam = state.extra as ExamEntity;
+        final extra = state.extra;
+
+        if (extra is ExamEntity) {
+          return ExamScreen(
+            examId: extra.id,
+            duration: Duration(minutes: extra.duration),
+          );
+        }
+
+        final examId = state.uri.queryParameters['examId']!;
+        final duration = int.parse(state.uri.queryParameters['duration']!);
+
         return ExamScreen(
-          examId: exam.id,
-          duration: Duration(minutes: exam.duration),
+          examId: examId,
+          duration: Duration(minutes: duration),
         );
       },
     ),
