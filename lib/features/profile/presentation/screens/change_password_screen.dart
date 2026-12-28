@@ -76,6 +76,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           appBar: const ProfileAppBar(title: UiStrings.resetPasswordTitle),
           body: Form(
             key: _formKey,
+            onChanged: _onChanged,
             child: SingleChildScrollView(
               padding: EdgeInsets.all(16.r),
               child: Column(
@@ -89,7 +90,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         : null,
                     obscureText: true,
                     readOnly: state.isLoading,
-                    onChanged: _onChanged,
                   ),
                   SizedBox(height: 24.h),
                   ProfileTextField(
@@ -98,7 +98,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     validator: AppValidators.password,
                     obscureText: true,
                     readOnly: state.isLoading,
-                    onChanged: _onChanged,
                   ),
                   SizedBox(height: 24.h),
                   ProfileTextField(
@@ -109,7 +108,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     obscureText: true,
                     readOnly: state.isLoading,
                     textInputAction: TextInputAction.done,
-                    onChanged: _onChanged,
                   ),
                   SizedBox(height: 48.h),
                   UpdateButton(

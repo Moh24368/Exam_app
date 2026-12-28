@@ -8,7 +8,6 @@ class ProfileTextField extends StatelessWidget {
   final String? hint;
   final String? errorText;
   final String? Function(String?)? validator;
-  final VoidCallback? onChanged;
   final TextInputType? keyboardType;
   final TextInputAction textInputAction;
   final bool obscureText;
@@ -21,7 +20,6 @@ class ProfileTextField extends StatelessWidget {
     this.hint,
     this.errorText,
     this.validator,
-    this.onChanged,
     this.keyboardType,
     this.textInputAction = TextInputAction.next,
     this.obscureText = false,
@@ -33,7 +31,6 @@ class ProfileTextField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       validator: validator,
-      onChanged: (_) => onChanged?.call(),
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       obscureText: obscureText,

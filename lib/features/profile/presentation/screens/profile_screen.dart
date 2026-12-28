@@ -179,6 +179,7 @@ class _ProfileFormState extends State<_ProfileForm> {
       },
       builder: (context, state) => Form(
         key: _formKey,
+        onChanged: _onChanged,
         child: SingleChildScrollView(
           padding: EdgeInsets.all(16.r),
           child: Column(
@@ -195,7 +196,6 @@ class _ProfileFormState extends State<_ProfileForm> {
                       label: UiStrings.firstName,
                       validator: AppValidators.firstName,
                       readOnly: state.isBusy,
-                      onChanged: _onChanged,
                     ),
                   ),
                   SizedBox(width: 16.w),
@@ -205,7 +205,6 @@ class _ProfileFormState extends State<_ProfileForm> {
                       label: UiStrings.lastName,
                       validator: AppValidators.lastName,
                       readOnly: state.isBusy,
-                      onChanged: _onChanged,
                     ),
                   ),
                 ],
@@ -217,7 +216,6 @@ class _ProfileFormState extends State<_ProfileForm> {
                 validator: AppValidators.email,
                 keyboardType: TextInputType.emailAddress,
                 readOnly: state.isBusy,
-                onChanged: _onChanged,
               ),
               SizedBox(height: 24.h),
               ProfilePasswordField(
@@ -233,7 +231,6 @@ class _ProfileFormState extends State<_ProfileForm> {
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.done,
                 readOnly: state.isBusy,
-                onChanged: _onChanged,
               ),
               SizedBox(height: 48.h),
               UpdateButton(
