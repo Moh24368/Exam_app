@@ -116,9 +116,21 @@ class UiStrings {
   static String timeToFinish(int duration) =>
       'You have $duration minutes to finish it.';
 
-  static const String browseBySubject = 'Browse by subject';
-  static const String startExam = 'Start Exam';
-  static const String noResultsFound = 'No results found';
-  static const String noSubjectsFound = 'No subjects found';
-  static const String instructions = 'Instructions';
+    static const String browseBySubject = 'Browse by subject';
+
+    static const String startExam = 'Start Exam';
+    static const String noResultsFound = 'No results found';
+    static const String noSubjectsFound = 'No subjects found';
+    static const String instructions = 'Instructions';
+    
+  static const String update = 'Update';
+  static const String change = 'Change';
+  static const String currentPassword = 'Current password';
+  static const String invalidPassword = 'Invalid password';
+  static const String profileUpdated = 'Profile updated';
+  static const String passwordUpdated = 'Password updated';
+  static const String logout = 'Logout';
+  static const String logoutTitle = 'Log out?';
+  static const String logoutMessage = 'Are you sure you want to log out?';
+  static const String cancel = 'Cancel';
 }

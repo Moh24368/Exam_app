@@ -11,6 +11,7 @@ Future<void> main() async {
   await Hive.initFlutter();
   Hive.registerAdapters();
   await configureDependencies();
+  await ScreenUtil.ensureScreenSize();
   runApp(const MyApp());
 }
 

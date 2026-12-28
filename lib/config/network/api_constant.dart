@@ -14,4 +14,8 @@ class ApiConstants {
   static const String questions = 'v1/questions';
   static const String checkQuestions = 'v1/questions/check';
   static const String unAnswered = 'UNANSWERED';
+  static const String editProfile = 'v1/auth/editProfile';
+  static const String changePassword = 'v1/auth/changePassword';
+  static const String profileData = 'v1/auth/profileData';
+  static const String logout = 'v1/auth/logout';
 }

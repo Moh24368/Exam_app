@@ -13,5 +13,6 @@ abstract class PageRoutePaths {
   static const startExam = '/startexam';
   static const String exam = '/exam';
   static const String score = '/score';
+  static const String changePassword = '/changepassword'; 
   static const String answers = '/answers';
 }

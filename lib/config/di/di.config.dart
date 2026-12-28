@@ -60,6 +60,26 @@ import '../../features/exam/presentation/explore/cubit/explore_view_model.dart'
     as _i688;
 import '../../features/exam/presentation/explore/cubit/subject_exams_view_model.dart'
     as _i627;
+import '../../features/profile/data/datasources/profile_api_client.dart'
+    as _i436;
+import '../../features/profile/data/datasources/remote/profile_data_source_impl.dart'
+    as _i985;
+import '../../features/profile/data/datasources/remote/profile_remote_data_source.dart'
+    as _i414;
+import '../../features/profile/data/repositories/profile_repo_impl.dart'
+    as _i988;
+import '../../features/profile/domain/repositories/profile_repo.dart' as _i791;
+import '../../features/profile/domain/usecases/change_password_usecase.dart'
+    as _i550;
+import '../../features/profile/domain/usecases/edit_profile_usecase.dart'
+    as _i994;
+import '../../features/profile/domain/usecases/get_profile_usecase.dart'
+    as _i965;
+import '../../features/profile/domain/usecases/logout_usecase.dart' as _i17;
+import '../../features/profile/presentation/cubit/change_password/change_password_view_model.dart'
+    as _i843;
+import '../../features/profile/presentation/cubit/profile/profile_view_model.dart'
+    as _i343;
 import '../../features/results/data/datasources/local/history_local_datasource.dart'
     as _i654;
 import '../../features/results/data/datasources/local/history_local_datasource_impl.dart'
@@ -135,6 +155,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i650.ExamApiClient>(
       () => _i650.ExamApiClient(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i436.ProfileApiClient>(
+      () => _i436.ProfileApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i306.ExamRemoteDataSource>(
       () => _i165.ExamRemoteDataSourceImpl(gh<_i650.ExamApiClient>()),
     );
@@ -151,6 +174,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i570.SaveAttemptUseCase>(
       () => _i570.SaveAttemptUseCase(gh<_i311.HistoryRepo>()),
     );
+    gh.factory<_i414.ProfileRemoteDataSource>(
+      () => _i985.ProfileRemoteDataSourceImpl(gh<_i436.ProfileApiClient>()),
+    );
     gh.factory<_i411.ResultsViewModel>(
       () => _i411.ResultsViewModel(gh<_i751.GetAttemptsUseCase>()),
     );
@@ -164,11 +190,29 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i522.ForgotPasswordRemoteDataSource>(),
       ),
     );
+    gh.factory<_i791.ProfileRepo>(
+      () => _i988.ProfileRepoImpl(
+        gh<_i414.ProfileRemoteDataSource>(),
+        gh<_i687.AuthSession>(),
+      ),
+    );
     gh.factory<_i896.GetAllSubjectsUsecase>(
       () => _i896.GetAllSubjectsUsecase(gh<_i377.ExamRepo>()),
     );
     gh.factory<_i664.GetExamSubjectUsecase>(
       () => _i664.GetExamSubjectUsecase(gh<_i377.ExamRepo>()),
+    );
+    gh.factory<_i550.ChangePasswordUseCase>(
+      () => _i550.ChangePasswordUseCase(gh<_i791.ProfileRepo>()),
+    );
+    gh.factory<_i994.EditProfileUseCase>(
+      () => _i994.EditProfileUseCase(gh<_i791.ProfileRepo>()),
+    );
+    gh.factory<_i965.GetProfileUseCase>(
+      () => _i965.GetProfileUseCase(gh<_i791.ProfileRepo>()),
+    );
+    gh.factory<_i17.LogoutUseCase>(
+      () => _i17.LogoutUseCase(gh<_i791.ProfileRepo>()),
     );
     gh.factory<_i18.ForgotPasswordUseCase>(
       () => _i18.ForgotPasswordUseCase(gh<_i723.AuthRepo>()),
@@ -191,6 +235,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i18.VerifyResetCodeUseCase>(),
         gh<_i18.ResetPasswordUseCase>(),
       ),
+    );
+    gh.factory<_i343.ProfileViewModel>(
+      () => _i343.ProfileViewModel(
+        gh<_i965.GetProfileUseCase>(),
+        gh<_i994.EditProfileUseCase>(),
+        gh<_i17.LogoutUseCase>(),
+      ),
+    );
+    gh.factory<_i843.ChangePasswordViewModel>(
+      () => _i843.ChangePasswordViewModel(gh<_i550.ChangePasswordUseCase>()),
     );
     gh.factory<_i688.ExploreViewModel>(
       () => _i688.ExploreViewModel(gh<_i896.GetAllSubjectsUsecase>()),
