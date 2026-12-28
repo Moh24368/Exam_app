@@ -32,7 +32,7 @@ class ExamModel {
       id: id ?? '',
       title: title ?? '',
       duration: duration ?? 0,
-      numberOfQuestions: numberOfQuestions ?? 0, 
+      numberOfQuestions: numberOfQuestions ?? 0,
       subjectId: subject ?? '',
     );
   }

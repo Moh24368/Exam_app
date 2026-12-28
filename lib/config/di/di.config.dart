@@ -13,6 +13,7 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:hive_ce/hive.dart' as _i738;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
@@ -71,7 +72,7 @@ import '../../features/profile/domain/repositories/profile_repo.dart' as _i791;
 import '../../features/profile/domain/usecases/change_password_usecase.dart'
     as _i550;
 import '../../features/profile/domain/usecases/edit_profile_usecase.dart'
-    as _i993;
+    as _i994;
 import '../../features/profile/domain/usecases/get_profile_usecase.dart'
     as _i965;
 import '../../features/profile/domain/usecases/logout_usecase.dart' as _i17;
@@ -79,6 +80,21 @@ import '../../features/profile/presentation/cubit/change_password/change_passwor
     as _i843;
 import '../../features/profile/presentation/cubit/profile/profile_view_model.dart'
     as _i343;
+import '../../features/results/data/datasources/local/history_local_datasource.dart'
+    as _i654;
+import '../../features/results/data/datasources/local/history_local_datasource_impl.dart'
+    as _i792;
+import '../../features/results/data/models/exam_attempt_local_model.dart'
+    as _i6;
+import '../../features/results/data/repositories/history_repo_impl.dart'
+    as _i993;
+import '../../features/results/domain/repositories/history_repo.dart' as _i311;
+import '../../features/results/domain/usecases/get_attempts_usecase.dart'
+    as _i751;
+import '../../features/results/domain/usecases/save_attempt_usecase.dart'
+    as _i570;
+import '../../features/results/presentation/cubit/results_view_model.dart'
+    as _i411;
 import '../network/dio_module.dart' as _i614;
 import '../storage/auth_session.dart' as _i687;
 import '../storage/secure_storage_service.dart' as _i666;
@@ -101,6 +117,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => storageModule.sharedPreferences,
       preResolve: true,
     );
+    await gh.factoryAsync<_i738.Box<_i6.ExamAttemptLocalModel>>(
+      () => storageModule.attemptBox,
+      preResolve: true,
+    );
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => storageModule.secureStorage,
     );
@@ -114,8 +134,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i31.SharedPreferencesHelper>(
       () => _i31.SharedPreferencesHelper(gh<_i460.SharedPreferences>()),
     );
+    gh.factory<_i654.HistoryLocalDataSource>(
+      () => _i792.HistoryLocalDataSourceImpl(
+        gh<_i738.Box<_i6.ExamAttemptLocalModel>>(),
+      ),
+    );
     gh.lazySingleton<_i687.AuthSession>(
       () => _i687.AuthSession(gh<_i666.SecureStorageService>()),
+    );
+    gh.factory<_i311.HistoryRepo>(
+      () => _i993.HistoryRepoImpl(
+        gh<_i654.HistoryLocalDataSource>(),
+        gh<_i687.AuthSession>(),
+      ),
     );
     gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i687.AuthSession>()));
     gh.lazySingleton<_i552.AuthApiClient>(
@@ -137,8 +168,17 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i904.ForgotPasswordRemoteDataSourceImpl(gh<_i552.AuthApiClient>()),
       registerFor: {_prod},
     );
+    gh.factory<_i751.GetAttemptsUseCase>(
+      () => _i751.GetAttemptsUseCase(gh<_i311.HistoryRepo>()),
+    );
+    gh.factory<_i570.SaveAttemptUseCase>(
+      () => _i570.SaveAttemptUseCase(gh<_i311.HistoryRepo>()),
+    );
     gh.factory<_i414.ProfileRemoteDataSource>(
       () => _i985.ProfileRemoteDataSourceImpl(gh<_i436.ProfileApiClient>()),
+    );
+    gh.factory<_i411.ResultsViewModel>(
+      () => _i411.ResultsViewModel(gh<_i751.GetAttemptsUseCase>()),
     );
     gh.factory<_i377.ExamRepo>(
       () => _i1047.ExamRepoImpl(gh<_i306.ExamRemoteDataSource>()),
@@ -165,8 +205,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i550.ChangePasswordUseCase>(
       () => _i550.ChangePasswordUseCase(gh<_i791.ProfileRepo>()),
     );
-    gh.factory<_i993.EditProfileUseCase>(
-      () => _i993.EditProfileUseCase(gh<_i791.ProfileRepo>()),
+    gh.factory<_i994.EditProfileUseCase>(
+      () => _i994.EditProfileUseCase(gh<_i791.ProfileRepo>()),
     );
     gh.factory<_i965.GetProfileUseCase>(
       () => _i965.GetProfileUseCase(gh<_i791.ProfileRepo>()),
@@ -199,7 +239,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i343.ProfileViewModel>(
       () => _i343.ProfileViewModel(
         gh<_i965.GetProfileUseCase>(),
-        gh<_i993.EditProfileUseCase>(),
+        gh<_i994.EditProfileUseCase>(),
         gh<_i17.LogoutUseCase>(),
       ),
     );
@@ -228,6 +268,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i388.ExamViewModel(
         gh<_i647.GetQuestionsUseCase>(),
         gh<_i374.CheckQuestionsUseCase>(),
+        gh<_i570.SaveAttemptUseCase>(),
       ),
     );
     return this;

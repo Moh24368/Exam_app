@@ -40,4 +40,6 @@ abstract class AppColors {
   static const lightGreen = Color(0xFFCAF9CC);
 
   static const lightRed = Color(0xFFF8D2D2);
+
+  static const darkGray = Color(0x1F000000);
 }
